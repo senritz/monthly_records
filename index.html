@@ -21,22 +21,72 @@ td.memo{position:relative}td.memo:before{content:'';position:absolute;top:0;righ
 nav{gap:0;overflow-x:auto;touch-action:pan-x;background:#edf2ef;border-top:1px solid #ccd7d2;scrollbar-width:thin}nav button{border-radius:0;border-right:1px solid #ccd7d2;height:42px;padding:0 17px}nav .active{color:#0a6b4c;background:white;font-weight:600;box-shadow:inset 0 -3px #11815b}
 footer{background:#e2ebe7;padding:4px 13px;min-height:27px;font-size:12px;color:#285649}#save{margin-left:auto}
 dialog{width:min(410px,94vw);background:white;color:#213933;padding:20px;border:1px solid #bccfc6;border-radius:6px;box-shadow:0 15px 55px #00150f33;max-height:92dvh}dialog::backdrop{background:#05261f55}dialog h2{font-size:16px;margin:0 0 16px}dialog p{line-height:1.65;white-space:pre-line}dialog button{border-color:#c7d5d0;min-width:65px}dialog .primary,dialog .primary:hover:not(:disabled){background:#13694f;color:white}dialog input{min-width:0;width:100%;padding:8px;font:16px monospace;border:1px solid #adc2b9;border-radius:3px;user-select:text;-webkit-user-select:text}.line{margin:12px 0}.actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}#promotion{text-align:center;padding:30px 16px}#promotion strong{font-size:20px;color:#147253}#promotion button{margin-top:12px;min-width:100px}.noise{font:18px/1.2 monospace;white-space:pre;overflow:hidden;letter-spacing:3px;text-shadow:3px 1px #ad676e,-2px 0 #709bb3;transform:skew(-7deg);padding:20px 6px}
-body.ended{filter:invert(1)}body.ended dialog{filter:invert(1)}html:has(body.ended){background:#0a0809}
+body.ended #app,body.ended dialog{filter:invert(1)}html:has(body.ended){background:#0a0809}
 @media(max-width:740px){
 header{padding:6px 9px;gap:4px}header strong{font-size:13px}header select{font-size:12px;padding:5px 3px}.tools{padding:4px 3px;gap:0;justify-content:space-between}.tools button{font-size:clamp(10px,3vw,13px);padding:7px 4px}#erase{margin-left:0}.formula{padding:4px 7px}
 table{min-width:318px;font-size:12px}col:first-child{width:26px}col:nth-child(2){width:24%}td,th{height:29px;padding:2px 3px}th{font-size:10px}tr.title td{font-size:15px;height:39px;padding:5px 7px}tr.head td{font-size:10px;line-height:1.2;padding:4px 2px}tr.sub td{font-size:11px;padding:4px}td.wrap{font-size:11px}nav button{padding:0 12px;font-size:12px}footer{padding:4px 8px;font-size:11px}#note{font-size:12px;padding:8px 10px}
 }
 @media(max-height:490px){header{padding:3px 8px}header select{padding:2px}.tools{padding:0 5px}.formula{padding:2px 7px}nav button{height:31px}footer{min-height:20px;padding:2px 8px}#note{font-size:11px;line-height:1.3;padding:5px 8px}}
 @media(max-width:740px){html[lang=en] .report col:nth-child(n+5):nth-child(-n+7){width:49px}html[lang=en] .report td.mid{font-size:11px;padding:1px}tr.head td{overflow-wrap:anywhere}td.wrap{line-height:1.32}td.memo:before{border-top-width:6px;border-left-width:6px}}
+
+#app{display:flex;flex-direction:column;flex:1;min-height:0;overflow:hidden}
+table{min-width:0;width:auto}
+col:first-child,col:nth-child(2){width:auto}
+td,th{height:32px}
+td.boardcell{text-align:right;padding:4px 6px;font-variant-numeric:tabular-nums;white-space:normal;font-size:13px;overflow-wrap:anywhere}
+td.detail{font-size:13px;text-align:left;line-height:1.3}
+td.labelcell{font-weight:500;border-right:2px solid #c2d0c9}
+tr.head td{border-bottom:2px solid #244e42;text-align:center}
+tr.title td{text-align:left}
+tr.title .bandtext,tr.sub .bandtext{max-width:calc(100vw - 66px)}
+tr.head td{min-height:36px}
+tr.total td{background:#dbe7ed;font-weight:600;border-top:2px solid #6a8798}
+.voucher tr.title td{color:#344d55;border-bottom:2px solid #879aa0}
+.voucher tr.head td{background:#e0e8eb;color:#2c434d;border-bottom:2px solid #879aa0}
+.voucher td.detail{background:#f1f5f6}
+.shipping tr.title td,.shipping tr.sub td{background:#e9edf2;color:#354f68}
+.shipping tr.head td{background:#42617b;border-color:#2c4863}
+.shipping td.labelcell{background:#eef3f8}
+.customs tr.title td{border-bottom:3px double #64716b}
+.customs tr.head td{background:#e5e9e3;color:#354738;border-color:#7d8b78}
+.customs td.detail{background:#f2f5ee}
+.permit tr.title td{color:#664b27;border-bottom:2px solid #ab8a5d}
+.permit tr.head td{background:#e9ddc6;color:#624c2e;border-color:#ab8a5d}
+.permit td.labelcell{background:#faf4e9}
+.reports tr.head td{background:#405d70;border-color:#2e4859}
+.reports td.labelcell{background:#edf2f5}
+.parcels tr.head td{background:#576b65;border-color:#344e44}
+.parcels td.detail{background:#f5f8f6}
+.inspection tr.head td{background:#68695a;border-color:#4b5045}
+.inspection td.labelcell{background:#f3f2e8}
+.observation tr.head td{background:#e4e4e7;color:#383b45;border-color:#8b8d99}
+.observation td.detail{background:#f2f2f5}
+.observation tr.title td{border-bottom:2px solid #777c88;color:#42434b}
+.inventory tr.head td{background:#385464;border-color:#273f51}
+.inventory td.detail{background:#e9f1f5;text-align:right;font-weight:600}
+#status.ritual{font-weight:700;color:#a02228}
+body.ended{background:#0a0809}
+@media(max-width:740px){table{min-width:0}td,th{height:30px}td.boardcell{font-size:12px;padding:2px}td.detail{font-size:11px}tr.head td{font-size:10px}tr.title .bandtext,tr.sub .bandtext{max-width:calc(100vw - 42px)}.report td.mid{font-size:11px;padding:1px}}
+ 
+.recordsub{white-space:pre-line;display:block;font-size:10px;color:#64766e;font-weight:400;margin-top:2px;line-height:1.3}
+.parcels td{height:42px}
+.parcels .labelcell{padding-top:5px;padding-bottom:5px}
+.permit td.labelcell{height:41px}
+.observation td.labelcell{height:37px}
+.inventory td.labelcell{height:35px}
+@media(max-width:740px){.inventory td.labelcell{height:54px}.inventory .recordsub{font-size:10px}}
+tr.title .bandtext,tr.sub .bandtext{position:relative;white-space:normal;max-width:calc(100vw - 54px)}
+@media(min-width:741px){tr.title .bandtext,tr.sub .bandtext{max-width:calc(100vw - 72px)}}
 </style></head>
-<body><header><strong id="book"></strong><select id="language" aria-label="Language"><option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option></select></header>
+<body><div id="app"><header><strong id="book"></strong><select id="language" aria-label="Language"><option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option></select></header>
 <div class="tools"><button id="undo"></button><button id="reset"></button><button id="codes"></button><button id="erase"></button></div>
 <div class="formula"><output id="address"></output><em>ƒx</em><output id="value"></output></div>
 <main><table></table></main><aside id="note" hidden></aside><nav></nav><footer><span id="status" role="status"></span><span id="save"></span></footer>
-<dialog id="modal"></dialog>
+</div><dialog id="modal"></dialog>
 
 <script>
 const maps=[["@001002", "0000000", "00#0#00", "0001002", "0000000"], ["#000220#", "@1000000", "0#0000#0", "00101#00", "0#002000", "000#0###"], ["0000000#", "00000122", "0200@000", "000#0#01", "0000#000", "0001000#", "##000000"], ["00#00@0", "00#200#", "2##000#", "0000010", "0#1#000", "1200010", "0200#0#"], ["00#00##", "0002010", "200##00", "###001@", "0210010", "#2000##"], ["00000#0", "0#02102", "0#10#2#", "0000#20", "00101@#", "#000000"], ["0000#200", "#00001##", "#0002@02", "0101#02#", "0000#010", "0000#000"], ["00200100", "00#0#000", "#000##00", "0##00000", "0##00##2", "000#1#01", "0200201@"], ["000000", "011100", "00@##2", "0#0#00", "000122", "#02000"], ["20##000", "000#000", "0#01002", "100#1##", "000200@", "#00##10", "0000000", "#020000"], ["000@00", "020###", "000#00", "000000", "02##00", "01#000", "01000#", "0#0102"], ["81@"], ["@100002", "0#000#0", "#02000#", "0#2#000", "000#000", "0000#2#", "011#010", "0000000"]];
+const solutions=["RRRRRDLLLLDDRRRR", "RRRRDRULDDLDLUUULURR", "LLDDDRRRDRUUUDRUULLLLLRRUR", "DDDRDLRDLLLLDLLUUURRDDRDLRURUUURUL", "UULLLLLULDRRRRRRDDDLLRUURULLRDDLLDLRRDLL", "LDLLURRDRUUDLLLLURURURRLLULDDDLDRRRDRULLUU", "LLLLDLDRDRURUDLUURRRRLDDDRULUUULLULDLDRR", "LLLLLRRRRRUUULUURDDLUUULLLDDDRDD", "LLUURRDRRURDDDUULLLDDDRLLLUUURRRRURD", "LDRDLLLDLLUUULUUURRDRRRLDULLDDDDRRRUUL", "LLLDDDDDDRUUUUDDDDRRLDRRUUURULLLULD", "L", "RRRRRLLLDDDDLLDDDRRUUUUDLLDDRDRUUUDDDRRRU"];
 const alphabet='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%&*+-_';
 const radix=alphabet.length;
 function codeCheck(body){
@@ -46,8 +96,8 @@ function codeCheck(body){
 }
 function makeCode(n){
  const random=new Uint32Array(6);
- // Salt always includes a letter, digit and special character.
- if(globalThis.crypto?.getRandomValues)crypto.getRandomValues(random);else for(let i=0;i<6;i++)random[i]=Math.floor(Math.random()*4294967296);
+ let seed=(0x9e3779b9 ^ Math.imul(n+1,0x85ebca6b))>>>0;
+ for(let i=0;i<6;i++){seed^=seed<<13;seed^=seed>>>17;seed^=seed<<5;random[i]=seed>>>0}
  const sources=['ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz','23456789','!@#$%&*+-_',alphabet,alphabet,alphabet];
  let salt=[...random].map((v,i)=>sources[i][v%sources[i].length]);
  for(let i=5;i>0;i--){let j=random[i]%(i+1);[salt[i],salt[j]]=[salt[j],salt[i]]}
@@ -62,6 +112,7 @@ function parseCode(value){
  const n=(alphabet.indexOf(body[6])-alphabet.indexOf(body[0])-alphabet.indexOf(body[5])+2*radix)%radix;
  return n<=12?n:null;
 }
+
 const $=q=>document.querySelector(q), key='distribution.records.v1';
 const preferred=(navigator.language||'en').slice(0,2);
 let lang=['ko','ja'].includes(preferred)?preferred:'en';
@@ -94,6 +145,8 @@ const tips={
 2:'오른쪽으로 이동해 1을 밀어 보세요. 한 번에 하나씩 밀 수 있습니다.|Move right to push the 1. Push one at a time.|右に移動して1を押してください。一度に押せるのは1つです。',
 4:'1을 한 자리 짝수(2, 4, 6, 8)에 밀어 넣으세요. 합친 숫자를 다시 밀면 1이 분리됩니다.|Push 1 onto 2, 4, 6 or 8. Push the sum again to move the 1 off it.|1を2、4、6、8のいずれかに押し込んでください。合計値を押すと1が分かれます。',
 62:'모든 1을 짝수에 합치면 다음 시트가 열립니다.|Match every 1 with an even number to unlock the next sheet.|すべての1を偶数に重ねると次のシートが開きます。'};
+const revealedTabs=['조달 전표|Procurement|調達伝票','운반 기록|Transport|搬送記録','반입 명세서|Intake|搬入明細','납치 대상 매입|Abductee purchase|拉致対象仕入','피랍자 운반|Captive transport|被拉致者搬送','인체 분할 명세|Human remains|人体分割明細','의식용 약물 반입|Ritual drugs|儀式用薬物','회수 대상 현황|Recovery reports|回収対象状況','분할 배송목록|Remains distribution|分割配送一覧','제물·주구 검수|Offerings inspection|供物・呪具検収','의식 관측기록|Ritual observations|儀式観測記録','희생자 현황|Sacrifice report|犠牲者状況','국가별 인적 재고|Human inventory|国別人間在庫'];
+
 const pad=n=>String(n).padStart(2,'0'),date=d=>'20XX.12.'+pad(d);
 const goods=['면직물|Cotton cloth|綿織物','고무 패킹|Rubber seals|ゴムパッキン','유리병|Glass bottles|ガラス瓶','강철 볼트|Steel bolts|鋼製ボルト','목재 상자|Wooden cases|木箱','절연 테이프|Insulating tape|絶縁テープ','여과지|Filter paper|ろ紙','황동관|Brass tubing|真鍮管','완충재|Padding|緩衝材','포장지|Wrapping paper|包装紙','사무용품|Stationery|事務用品','도자기|Ceramics|陶器'];
 const destinations=['해송|Haesong|海松','서림|Seorim|西林','청원|Cheongwon|清原','운산|Unsan|雲山','백령|Baengnyeong|白嶺'];
@@ -101,84 +154,115 @@ const nation=['대한민국|South Korea|韓国','일본|Japan|日本','캐나다
 const counts=[[51720431,19802,30165],[123854702,57412,132081],[41120788,30162,27085],[68304712,54803,51964],[212617901,203182,126402],[83512804,57102,84600],[27102003,24703,15401],[58952127,31026,53601]];
 const artifacts=['은제 용기|Silver vessel|銀製容器','각인 석판|Engraved slab|刻印石板','흑색 직물|Black cloth|黒布','봉인 용기|Sealed vessel|封印容器','산양|Goat|山羊','향로|Censer|香炉','골제 바늘|Bone needle|骨針','제제 N–17|Compound N–17|製剤 N–17'];
 const observations=['관측 인원|Observers|観測員','음성 수|Voices|音声数','그림자 수|Shadows|影の数','광원 수|Light sources|光源数','발자국 수|Footprints|足跡数','반향 횟수|Echoes|反響回数','진동 횟수|Tremors|振動回数','응답 횟수|Responses|応答回数'];
+const terms={
+ purchase:'입고일|Received|入庫日', item:'품목|Item|品目', qty:'수량|Qty|数量', weight:'순중량|Net weight|正味重量',
+ origin:'선적지|Origin|船積港', to:'목적지|Destination|仕向港', price:'단가|Unit price|単価',
+ amount:'금액|Amount|金額', status:'처리 상태|Status|処理状況', date:'발송일|Sent|発送日',
+ from:'발송지|From|発送元', permit:'허가량|Permitted|許可量', count:'건수|Cases|件数'
+};
+const split=s=>s.split(';').map(t);
+const num=n=>n.toLocaleString('en-US');
 function doc(i){
  const end=data.ended,word=(a,b)=>t(end?b:a),port=t('해진항|Haejin Port|海津港'),from=t('연화항|Yeonhwa Port|蓮花港');
- const products=[word('시료|Sample|試料','혈액|Blood|血液'),word('피혁|Leather|皮革','인피|Human skin|人皮'),word('유기성 가공품|Processed organic goods|有機加工品','인체 잔여물|Human remains|人体残留物')];
- const item=word('품목|Item|品目','대상|Subject|対象'),qty=t('수량|Quantity|数量'),mass=t('순중량|Net weight|正味重量'),record=t('관리번호|Reference|管理番号');
- const list=[],after=[], add=(...values)=>list.push(values),details=(...values)=>after.push(values);
- const marks=['A','B','C','D','E','F','G','H'];
- let labels=goods.slice(0,8).map(t),fields=marks.map(x=>x+'–01'),label=item,section=t('구역별 수량|Units by zone|区画別数量'),meta='';
- const ref=i<3?'TR–1203':'TR–1211';
+ const prod=[word('시료|Sample|試料','혈액|Blood|血液'),word('피혁|Leather|皮革','인피|Human skin|人皮'),word('유기성 가공품|Processed organic goods|有機加工品','인체 잔여물|Human remains|人体残留物')];
+ const item=word('품목|Item|品目','대상|Subject|対象'), W=maps[i][0].length,H=maps[i].length;
+ const title=t((end?revealed:titles)[i]);
+ const d={title,meta:'',style:'',label:item,fields:[],extra:[],rows:[],after:[],list:[],labelWidth:114,foot:'',wall:(y,x)=>'—'};
+ const goods8=goods.slice(0,8).map(t);
+ const makeRows=(names,fn)=>{d.rows=names.map((name,y)=>({name,extra:fn(y)}))};
+ const fillWall=(vals)=>{d.wall=(y,x)=>vals[y%vals.length][x%vals[y%vals.length].length]};
  if(i<6){
-  const type=i%3;
-  const category=i===3?word('고등 영장류|Higher primate|高等霊長類','납치 대상자|Abductee|拉致対象者'):i===4?word('유기성 화물|Organic cargo|有機性貨物','피랍자|Captive|被拉致者'):t(goods[0]);
-  const day=(i<3?3:11)+type;
-  meta=date(day)+'　/　'+ref+'　/　'+[t('매입|Purchase|仕入'),t('선적|Shipment|船積'),t('통관 완료|Cleared|通関済')][type];
+  const type=i%3, batch=i>=3,day=(batch?11:3)+type, names=goods8.slice();
+  d.style=['voucher','shipping','customs'][type];
+  d.meta=date(day)+'　·　'+t(['매입 전표 번호|Purchase voucher no.|仕入伝票番号','선적 기록 번호|Shipment log no.|船積記録番号','수입 신고 번호|Import declaration no.|輸入申告番号'][type])+' '+(batch?'1211':'1203');
+  if(i===3)names[0]=word('고등 영장류|Higher primate|高等霊長類','납치 대상자|Abductee|拉致対象者');
+  if(i===4)names[0]=word('유기성 화물|Organic cargo|有機性貨物','피랍자|Captive|被拉致者');
+  if(i===5)names.splice(0,3,prod[1],prod[2],prod[0]);
   if(type===0){
-   add(item,qty,t('단가|Unit price|単価'),t('금액|Amount|金額'));
-   add(category,i===3?'01':'24',i===3?'82,000':'1,200',i===3?'82,000':'28,800');
-   add(t(goods[1]),'36','320','11,520');add(t(goods[2]),'48','160','7,680');
-   fields=marks.map(x=>x+'–12');
+   d.fields=split('입고|In|入庫;발주|Ordered|発注;검수|Checked|検収;보류|Held|保留;불량|Defect|不良;반품|Returned|返品;정산|Settled|精算');
+   d.extra=split('단위|Unit|単位;단가|Unit price|単価;금액|Amount|金額');
+   const prices=[batch?82000:1200,320,160,240,1700,250,480,960];
+   makeRows(names,y=>[t(y===0&&batch?'건|case|件':'개|pcs|個'),num(prices[y]),num(prices[y]*(y===0&&batch?1:[24,36,48,60,12,20,32,16][y]))]);
+   fillWall([[24,24,24,0,0,0,24],[36,36,36,0,0,0,36],[48,48,48,0,0,0,48],[60,60,60,0,0,0,60],[12,12,12,0,0,0,12],[20,20,20,0,0,0,20],[32,32,32,0,0,0,32]]);
+   const old=d.wall;d.wall=(y,x)=>old(y,x)===0?'—':old(y,x);
+   d.foot=t('단가 및 금액은 현지 통화 기준|Prices and amounts in local currency|単価・金額は現地通貨建て');
   }else if(type===1){
-   add(item,t('선적지|Origin|船積港'),t('목적지|Destination|仕向港'),mass);
-   add(category,from,port,i===4?'63.0 kg':'96.0 kg');add(t(goods[1]),from,port,'18.0 kg');add(t(goods[2]),from,port,'12.0 kg');
-   section=t('선창별 적재 수량|Units by hold|船倉別積載数');fields=marks.map(x=>'H–'+x);
+   d.fields=split('예약|Booked|予約;반입|Received|搬入;검량|Weighed|検量;적재|Loaded|積載;이적|Shifted|移載;봉인|Sealed|封印;하역|Unload|荷卸;잔량|Balance|残数');
+   d.extra=split('선적지|Origin|船積港;목적지|Destination|仕向港;순중량|Net weight|正味重量');
+   makeRows(names,y=>[from,port,[batch?'63.0 kg':'96.0 kg','18.0 kg','12.0 kg','48.0 kg','72.0 kg','24.0 kg','16.0 kg','32.0 kg'][y]]);
+   fillWall([[24,24,24,24,'—',24,'—','—'],[36,36,36,36,'—',36,'—','—'],[48,48,48,48,'—',48,'—','—'],[60,60,60,60,'—',60,'—','—'],[12,12,12,12,'—',12,'—','—'],[20,20,20,20,'—',20,'—','—']]);
+   d.foot=from+' → '+port;
+   if(batch)d.meta+='　·　'+names[0]+' 63.0 kg';
   }else{
-   add(item,qty,t('도착지|Arrival|到着地'),t('처리 상태|Status|処理状況'));
-   const batch=i===5?[[products[1],'3.5 kg'],[products[2],'54.8 kg'],[products[0],'4.5 L']]:goods.slice(0,3).map((g,j)=>[t(g),['96.0 kg','18.0 kg','12.0 kg'][j]]);
-   for(const [name,v] of batch)add(name,v,port,t('수리|Accepted|受理'));
-   section=t('검사 구역별 신고 건수|Declarations by inspection zone|検査区画別申告件数');
+   d.fields=split('서류|Forms|書類;신고|Filed|申告;심사|Review|審査;검사|Check|検査;보류|Hold|保留;수리|Accepted|受理;반출|Released|搬出;정정|Amended|訂正');
+   d.extra=split('신고 중량·용량|Declared quantity|申告重量・容量;도착지|Arrival|到着地;처리 상태|Status|処理状況');
+   makeRows(names,y=>[(batch?['3.5 kg','54.8 kg','4.5 L','48.0 kg','72.0 kg','24.0 kg','16.0 kg','32.0 kg']:['96.0 kg','18.0 kg','12.0 kg','48.0 kg','72.0 kg','24.0 kg','16.0 kg','32.0 kg'])[y],port,t('수리|Accepted|受理')]);
+   fillWall([[12,12,12,'—','—',12,12,'—'],[18,18,18,18,'—',18,18,'—'],[24,24,24,24,'—',24,24,'—'],[32,32,32,32,'—',32,32,'—'],[16,16,16,16,'—',16,16,'—'],[20,20,20,20,'—',20,20,'—'],[10,10,10,10,'—',10,10,'—']]);
+   d.labelWidth=132;
+   if(batch)d.meta+= '　·　'+[prod[1]+' 3.5 kg',prod[2]+' 54.8 kg',prod[0]+' 4.5 L'].join(' / ');
   }
-  if(i===3||i===4)labels[0]=category;
-  if(i===5)labels.splice(0,3,products[1],products[2],products[0]);
  }else if(i===6){
-  meta=date(14)+'　/　N–17–042　/　'+port;
-  add(t('원료 식물|Source plant|原料植物'),t('유효 성분|Active compound|有効成分'),t('약리작용|Effects|薬理作用'),t('허가량|Permitted|許可量'));
-  add(t('은맥초|Silvervein herb|銀脈草'),t('네루바신|Neruvacine|ネルバシン'),t('환각 · 진통|Hallucination · analgesia|幻覚・鎮痛'),'18.0 g');
-  add(t('제제 N–17|Compound N–17|製剤 N–17'),'N–17 / 4.2%',word('연구용|Research|研究用','의식용|Ritual use|儀式用'),t('허가|Approved|許可'));
-  label=t('허가번호|Permit no.|許可番号');labels=marks.map((_,j)=>'N–17–0'+(42+j));fields=marks.map(x=>'P–'+x);section=t('보관 구역별 제제 수량|Preparation units by storage zone|保管区画別製剤数量');
+  d.style='permit';d.meta=date(14)+'　·　'+t('허가번호|Permit no.|許可番号')+' N–17–042　·　'+port;
+  d.label=t('신고 물질|Declared material|申告物質');d.labelWidth=138;
+  d.fields=split('신고|Filed|申告;검사|Check|検査;시료|Sample|試料;확인|Review|確認;보류|Hold|保留;허가|Permit|許可;봉인|Seal|封印;보관|Store|保管');
+  d.extra=split('유효 성분|Active compound|有効成分;약리작용|Effects|薬理作用;허가량|Permitted|許可量;용도|Use|用途');
+  makeRows(split('은맥초|Silvervein herb|銀脈草;은맥초 정제물|Silvervein extract|銀脈草精製物;제제 N–17|Compound N–17|製剤 N–17;성분 시료|Compound sample|成分試料;대조 시료|Control sample|対照試料;검사 잔여분|Test remainder|検査残分'),y=>[
+   y===4?'—':t('네루바신|Neruvacine|ネルバシン'),y<3?t('환각 · 진통|Hallucination · analgesia|幻覚・鎮痛'):'—',
+   ['18.0 g','12.0 g','24.0 g','0.5 g','0.5 g','0.2 g'][y],word('연구용|Research|研究用','의식용|Ritual use|儀式用')]);
+  fillWall([[12,'—',12,12,'—',12,12,12],[12,12,12,12,'—',12,'—','—'],['—',12,12,12,12,12,12,12],[12,12,12,12,'—',12,12,'—'],[12,12,12,12,'—',12,12,12],[12,12,12,12,'—',12,12,12]]);
+  d.meta+='　·　'+t('은맥초 / 네루바신 · 환각 및 진통 작용|Silvervein / Neruvacine · Hallucination and analgesia|銀脈草／ネルバシン・幻覚・鎮痛作用');
+  d.foot=t('수입 심사 결과: 허가|Import review: approved|輸入審査結果：許可');
  }else if(i===7){
-  meta=t('접수일 기준　/　단위 · 건|By filing date　/　Cases|受理日基準　/　単位・件');
-  add(t('기간|Period|期間'),t('접수|Filed|受理'),t('종결|Closed|解決'),word('미해결|Open|未解決','회수|Recovered|回収'));
-  [['12.01 – 12.10','120','118','02'],['12.11 – 12.20','146','142','04'],['12.21 – 12.31','132','130','02'],[t('합계|Total|合計'),'398','390','08']].forEach(r=>add(...r));
-  section=t('접수처별 일일 집계|Daily reports by office|窓口別日次集計');label=t('접수일|Filed on|受理日');labels=marks.map((_,j)=>'12.'+pad(21+j));fields=marks.map(x=>x+'–03');
+  d.style='reports';d.meta=t('접수일 기준 · 단위: 건|By filing date · Cases|受理日基準・単位：件');d.label=t('기간|Period|期間');d.labelWidth=104;
+  d.fields=split('중앙|Central|中央;동부|East|東部;서부|West|西部;남부|South|南部;북부|North|北部;해안|Coastal|沿岸;외곽|Outer|郊外;기타|Other|その他');
+  d.extra=split('접수|Filed|受理;종결|Closed|解決;'+(end?'회수|Recovered|回収':'미해결|Open|未解決'));
+  const periods=['12.01–05','12.06–10','12.11–15','12.16–20','12.21–25','12.26–30','12.31'];
+  const totals=[58,62,70,76,61,60,11],opens=[1,1,2,2,1,1,0];
+  makeRows(periods,y=>[pad(totals[y]),pad(totals[y]-opens[y]),pad(opens[y])]);
+  fillWall([[18,14,13,12,10,11,12,10],[11,12,16,14,11,10,10,12],[12,14,11,10,12,13,11,10],[13,12,10,15,12,11,10,10],[11,14,12,10,12,11,10,10],[10,12,10,11,12,14,10,11],[10,11,12,10,11,12,10,10]]);
+  d.summary=[t('합계|Total|合計'),'398','390','08'];
+  d.meta+='　·　'+word('접수 398 / 종결 390 / 미해결 8|Filed 398 / Closed 390 / Open 8|受理398／解決390／未解決8','접수 398 / 종결 390 / 회수 8|Filed 398 / Closed 390 / Recovered 8|受理398／解決390／回収8');
  }else if(i===8){
-  meta='20XX.12　/　'+t('국내 배송|Domestic delivery|国内配送');
-  section=t('배송 구역별 접수 건수|Parcels by delivery zone|配送区画別受付件数');label=t('접수일|Filed on|受付日');
-  labels=marks.map((_,j)=>'12.'+pad(data.day+j));fields=marks.map(x=>'D–'+x);
-  const head=[t('발송일|Sent|発送日'),item,qty,t('발송지|From|発送元'),t('목적지|To|宛先')];
-  add(...head);details(...head);
+  d.style='parcels';d.meta='20XX.12　·　'+t('국내 배송|Domestic delivery|国内配送');
+  d.label=t('품목 및 발송일|Item / sent|品目・発送日');d.labelWidth=132;d.fields=split('접수|Filed|受付;분류|Sorted|仕分;집하|Collected|集荷;이송|Transit|輸送;배달|Delivery|配達;완료|Done|完了');
+  d.extra=split('중량·용량|Quantity|重量・容量;발송지|From|発送元;목적지|To|宛先');
   const output=[];let serial=0;
-  for(let d=0;d<5;d++){
-   for(let n=0;n<10;n++){
-    const special=d%2===0&&n%2===1,kind=d/2,j=(n>>1),id=serial++;
-    output.push([date(data.day+d),special?products[kind]:t(goods[(id+4)%goods.length]),special?['0.9 L','0.7 kg','10.96 kg'][kind]:(12+id)+' kg',special?port:t(['동주|Dongju|東州','남천|Namcheon|南川','문정|Munjeong|文井'][id%3]),special?t(destinations[j]):t(['상원|Sangwon|上原','북항|North Port|北港','서호|Seoho|西湖'][id%3])]);
-   }
+  for(let off=0;off<5;off++)for(let n=0;n<10;n++){
+   const special=off%2===0&&n%2===1,kind=off/2,id=serial++;
+   output.push([date(data.day+off),special?prod[kind]:t(goods[(id+4)%goods.length]),special?['0.9 L','0.7 kg','10.96 kg'][kind]:(12+id)+' kg',special?port:t(['동주|Dongju|東州','남천|Namcheon|南川','문정|Munjeong|文井'][id%3]),special?t(destinations[n>>1]):t(['상원|Sangwon|上原','북항|North Port|北港','서호|Seoho|西湖'][id%3])]);
   }
-  list.push(...output.slice(0,3));after.push(...output.slice(3));
+  d.rows=output.map((r,y)=>({name:r[1],sub:r[0]+' · '+r[2]+'\n'+r[3]+' → '+r[4],extra:r.slice(2),static:y>=H}));
+  d.list=[[],...output.slice(0,3)];d.after=[[],...output.slice(3)]; // legacy regression-test access
+  d.wall=()=>t('완료|Done|済');d.staticValues=()=>Array(W).fill(t('완료|Done|済'));d.labelWidth=132;
  }else if(i===9){
-  meta='20XX.12.31　/　R–05　/　'+t('중앙 집결지|Central receiving site|中央集積所');
-  add(t('인계처|Transfer points|引渡元'),destinations.map(t).join(' · '));
-  add(item,t('검수 기준|Check|検収基準'),t('판정|Result|判定'));
-  add(t(artifacts[4]),t('생존 여부|Vital signs|生存確認'),t('생존|Alive|生存'));
-  add(t(artifacts[1]),t('문양 대조|Markings|紋様照合'),t('일치|Match|一致'));
-  labels=artifacts.map(t);fields=t('입고,검수,불량,보류,반품,봉인,인계,잔량|In,Check,Fault,Hold,Back,Seal,Out,Left|入庫,検収,不良,保留,返品,封印,引渡,残数').split(',');section=t('검수 수량|Inspected units|検収数量');
+  d.style='inspection';d.meta='20XX.12.31　·　'+t('중앙 집결지|Central receiving site|中央集積所');
+  d.fields=split('입고|In|入庫;검수|Check|検収;불량|Fault|不良;보류|Hold|保留;반품|Back|返品;봉인|Seal|封印;인계|Out|引渡');
+  d.extra=split('인계처|Transfer point|引渡元;검수 기준|Check|検収基準;판정|Result|判定');
+  d.labelWidth=134;
+  makeRows(artifacts.map(t),y=>[t(destinations[y%5]),split('외관|Surface|外観;문양 대조|Markings|紋様照合;재질|Material|材質;봉인 상태|Seal|封印状態;생존 여부|Vital signs|生存確認;외관|Surface|外観;재질|Material|材質;성분|Compound|成分')[y],split('적합|Fit|適合;일치|Match|一致;적합|Fit|適合;유지|Intact|保持;생존|Alive|生存;적합|Fit|適合;적합|Fit|適合;일치|Match|一致')[y]]);
+  d.wall=(y,x)=>x===2||x===3||x===4?'—':t(y===4?'생존|Alive|生存':'확인|OK|確認');
  }else if(i===10){
-  meta='20XX.12.31　/　R–05　/　23:30 – 23:55';
-  add(t('시각|Time|時刻'),t('관측 인원|Observers|観測員'),t('음성 수|Voices|音声数'),t('그림자 수|Shadows|影の数'));
-  add('23:40','03','00','03');add('23:45','03','01','03');add('23:50','02','02','03');add('23:55','01','03','03');
-  section=t('지점별 관측값|Readings by station|地点別観測値');label=t('관측 항목|Reading|観測項目');labels=observations.map(t);fields=marks.map(x=>'R–'+x);
+  d.style='observation';d.meta='20XX.12.31　·　'+t('현장 관측|Site observation|現地観測');d.label=t('관측 항목|Reading|観測項目');d.labelWidth=125;
+  d.fields=['23:30','23:35','23:40','23:45','23:50','23:55'];
+  d.extra=split('기록 사항|Remarks|記録事項');
+  makeRows(observations.map(t),y=>[split('점차 감소|Decreasing|次第に減少;발화자 불명|Source unknown|発声者不明;인원수와 불일치|Does not match headcount|人数と不一致;변동 없음|No change|変動なし;방향 확인 불가|Direction unknown|方向不明;지연 발생|Delayed|遅延あり;간헐적|Intermittent|断続的;기록 종료|Log ended|記録終了')[y]]);
+  d.wall=()=>t('미기록|N/A|未記録');
+  d.foot=t('기록 종료 시각 23:55|End of log 23:55|記録終了時刻 23:55');
  }else if(i===11){
-  meta='20XX.01.01　/　'+t('전월 이월 보고|Previous month carryover|前月繰越報告');
-  label=word('실종자 수|Missing persons|行方不明者数','희생자 수|Sacrifices|犠牲者数');
+  d.style='report';d.meta='20XX.01.01　·　'+t('전월 이월 보고|Previous month carryover|前月繰越報告');
+  d.label=word('실종자 수|Missing persons|行方不明者数','희생자 수|Sacrifices|犠牲者数');
  }else{
-  meta='20XX.01.01　/　'+t('월초 잔량 기준|Opening balance|月初残高基準');
-  add(t('국가명|Country|国名'),word('재고량|Stock|在庫量','인구|Population|人口'),word('수입|Imports|輸入','출생|Births|出生'),word('손실|Losses|損失','사망|Deaths|死亡'));
-  nation.forEach((x,j)=>add(t(x),...counts[j].map(n=>n.toLocaleString('en-US'))));
-  label=t('국가명|Country|国名');labels=nation.map(t);fields=marks.map(x=>x+'–13');section=t('관리 구역별 조정 수량|Adjustments by zone|管理区画別調整数');
+  d.style='inventory';d.meta='20XX.01.01　·　'+t('월초 잔량 기준|Opening balance|月初残高基準');d.label=t('국가명|Country|国名');d.labelWidth=115;
+  d.fields=split('배정|Assign|割当;보류|Hold|保留;검수|Check|検収;전입|In|転入;전출|Out|転出;조정|Adjust|調整;확정|Final|確定');
+  d.extra=split('재고량|Stock|在庫量;수입|Imports|輸入;손실|Losses|損失');
+  d.meta+='　·　'+t('재고량 · 수입 · 손실|Stock · Imports · Losses|在庫量・輸入・損失');
+  makeRows(nation.map(t),y=>counts[y].map(num));
+  fillWall([[12,16,24,32,24,12,18],[24,12,18,36,24,18,36],[12,24,36,18,24,36,12],[18,24,12,36,18,24,12],[36,18,24,12,36,18,24],[24,18,24,36,18,12,24],[18,12,36,24,36,12,18],[24,36,12,24,18,24,36]]);
+  d.foot=t('단위: 명|Unit: people|単位：人');
  }
- return {title:t((end?revealed:titles)[i]),meta,section,list,after,fields,label,labels}
+ d.fields=d.fields.slice(0,W);if(i!==8)d.rows=d.rows.slice(0,H);return d;
 }
+
 function layout(i){
  const floor=new Set(),targets={},boxes=[];let p,n=0;
  maps[i].forEach((r,y)=>[...r].forEach((v,x)=>{
@@ -191,11 +275,32 @@ function layout(i){
 const boards=maps.map((_,i)=>layout(i));
 function fresh(i){const a=boards[i];return {p:a.p,b:a.boxes.slice(),h:[]}}
 function newGame(){return {i:0,clear:0,day:15+Math.floor(Math.random()*9),ended:false,pending:false,levels:maps.map((_,i)=>fresh(i))}}
-let data=newGame(),s,board,cells={},ritualUntil=0,ritualTimer=0,saveOK=true;
+function solved(i){
+ const a=boards[i],s=fresh(i);
+ for(const c of solutions[i]){
+  const d={L:-1,R:1,U:-20,D:20}[c],n=s.p+d,j=s.b.indexOf(n);
+  if(!a.floor.has(n)||j>=0&&(!a.floor.has(n+d)||s.b.includes(n+d)))throw Error('Invalid replay '+i);
+  if(j>=0)s.b[j]+=d;s.p=n;
+ }
+ if(!s.b.every(k=>a.targets[k]))throw Error('Unsolved replay '+i);
+ return s;
+}
+function isSolved(i,a){return a.b.every(k=>boards[i].targets[k])}
+function restoreCleared(n){
+ for(let i=0;i<n;i++){
+  if(!isSolved(i,data.levels[i]))data.levels[i]=solved(i);
+  data.levels[i].h=[];
+ }
+}
+let data=newGame(),s,board,cells={},ritualUntil=0,ritualTimer=0,saveOK=true,columns=[],playStart=1;
 try{
  const o=JSON.parse(localStorage.getItem(key));
  if(o&&o.levels?.length===13&&Number.isInteger(o.i)&&o.i>=0&&o.i<13&&o.i<=o.clear&&o.clear<=13&&o.levels.every((a,i)=>boards[i].floor.has(a.p)&&a.b.length===boards[i].boxes.length&&a.b.every(x=>boards[i].floor.has(x))&&Array.isArray(a.h)))data=o
 }catch{}
+restoreCleared(data.clear);
+if(data.ended||data.pending){data.clear=13;restoreCleared(13)}
+if(data.clear===13&&!data.ended)data.pending=true;
+ritualUntil=Number(data.ritualUntil)||0;
 function save(){
  try{localStorage.setItem(key,JSON.stringify(data));saveOK=true}catch{saveOK=false}
  $('#save').textContent=tr(saveOK?'saved':'fail')
@@ -206,36 +311,54 @@ function row(cl=''){
  const r=sheet.insertRow();r.className=cl;r.append(element('th',r.rowIndex||''));return r
 }
 function td(r,v='',span=1,cls=''){let a=r.insertCell();a.textContent=v;a.colSpan=span;a.className=cls;return a}
-function records(list){
- list.forEach((vals,n)=>{
-  let r=row(n===0?'head':n%2?'':'strip');
-  let spans={2:[2,7],3:[3,3,3],4:[3,2,2,2],5:[1,2,2,2,2]}[vals.length];
-  if(data.i===12)spans=[1,3,3,2];
-  vals.forEach((v,j)=>td(r,v,spans[j],'wrap'));
- })
-}
+const colName=n=>{let out='';while(n>0){n--;out=String.fromCharCode(65+n%26)+out;n=Math.floor(n/26)}return out};
 function tabs(){
  const nav=$('nav');nav.replaceChildren();
  for(let i=0;i<=Math.min(12,data.clear);i++){
-  const a=element('button',pad(i+1)+' '+t(tabsText[i]),i===data.i?'active':'');
+  const a=element('button',pad(i+1)+' '+t((data.ended?revealedTabs:tabsText)[i]),i===data.i?'active':'');
   a.onclick=()=>{if(!modal.open){data.i=i;build()}};nav.append(a)
  }
- const el=nav.querySelector('.active');el.scrollIntoView({block:'nearest',inline:'nearest'})
+ nav.querySelector('.active').scrollIntoView({block:'nearest',inline:'nearest'})
 }
 function sizeSheet(){
- const w=grid.clientWidth;
- sheet.style.width=Math.max(w,w<=740?318:740)+'px';
+ const mobile=grid.clientWidth<=740,w=grid.clientWidth;
+ const widths=columns.map(c=>c==='index'?(mobile?27:42):c==='play'?(mobile?Math.max(31,Math.floor((w-27-(columns[1]||92))/maps[data.i][0].length)):65):typeof c==='number'?c:mobile?108:140);
+ if(data.i===11){
+  const unit=Math.max(32,Math.floor((w-(mobile?27:42))/9));
+  widths.splice(1,9,...Array(9).fill(unit));
+ }
+ const cols=[...sheet.querySelectorAll('col')];cols.forEach((c,j)=>c.style.width=widths[j]+'px');
+ sheet.style.width=widths.reduce((a,b)=>a+b,0)+'px';
+}
+function syncBands(){
+ for(const b of sheet.querySelectorAll('.bandtext')){
+  const max=Math.max(0,b.parentElement.clientWidth-b.offsetWidth-12);
+  b.style.transform='translateX('+Math.min(max,grid.scrollLeft/sheetZoom)+'px)';
+ }
 }
 function build(keep=false){
- const i=data.i, d=doc(i);s=data.levels[i];board=boards[i];cells={};gesture=null;
+ const i=data.i,d=doc(i);s=data.levels[i];board=boards[i];cells={};gesture=null;
  const oldX=grid.scrollLeft,oldY=grid.scrollTop;
  document.body.classList.toggle('ended',data.ended);
  document.documentElement.lang=lang;document.title=$('#book').textContent=tr('book');$('#language').value=lang;
  for(const k of ['undo','reset','codes','erase'])$('#'+k).textContent=tr(k);
- sheet.innerHTML='<colgroup>'+'<col>'.repeat(10)+'</colgroup><tbody></tbody>';
- sizeSheet();sheet.classList.toggle('report',i===11);
- const head=row();for(let j=0;j<9;j++)head.append(element('th',String.fromCharCode(65+j)));
- td(row('title'),d.title,9);td(row('sub'),d.meta,9);
+ const W=maps[i][0].length;
+ const infoFirst=i===12&&grid.clientWidth>740;
+ if(i===12&&!infoFirst){
+  d.labelWidth=138;
+  for(const r of d.rows)r.sub=d.extra[0]+' '+r.extra[0]+'\n'+d.extra[1]+' '+r.extra[1]+' / '+d.extra[2]+' '+r.extra[2];
+ }
+ const extraWidths=d.extra.map((_,j)=>i===8&&j===0?154:i===6?155:i===10?214:i===12?125:125);
+ columns=i===11?['index',...Array(9).fill('play')]:['index',d.labelWidth,...(infoFirst?extraWidths:[]),...Array(W).fill('play'),...(!infoFirst?extraWidths:[])];
+ playStart=infoFirst?2+extraWidths.length:2;
+ const N=columns.length-1;
+ sheet.innerHTML='<colgroup>'+'<col>'.repeat(columns.length)+'</colgroup><tbody></tbody>';
+ sheet.className=d.style;
+ sizeSheet();
+ const head=row();for(let j=1;j<=N;j++)head.append(element('th',colName(j)));
+ // Split title bands into visible lead and trailing cells, so mobile text wraps rather than extending beyond the viewport.
+ td(row('title'),d.title,N);
+ td(row('sub'),d.meta,N);
  if(i===11){
   for(let n=0;n<24;n++){
    let r=row();
@@ -244,25 +367,34 @@ function build(keep=false){
    }else for(let j=0;j<9;j++)td(r);
   }
  }else{
-  records(d.list);td(row('sub'),d.section,9);
-  let r=row('head');[d.label,...d.fields].forEach(v=>td(r,v));
-  for(let y=0;y<8;y++){
-   const a=row(y%2?'strip':'');td(a,d.labels[y],1,'wrap');
-   for(let x=0;x<8;x++){
-    const k=y*20+x,cell=td(a,12+(i*41+x*13+y*17)%77);
-    if(board.floor.has(k)){
-     cells[k]=cell;if(!i&&tips[k])cell.classList.add('memo')
+  let r=row('head');[d.label,...(infoFirst?d.extra:[]),...d.fields,...(!infoFirst?d.extra:[])].forEach(v=>td(r,v,1,'wrap'));
+  for(let y=0;y<d.rows.length;y++){
+   const record=d.rows[y],a=row(y%2?'strip':'');
+   const label=td(a,record.name,1,'wrap labelcell');if(record.sub)label.append(element('small',record.sub,'recordsub'));
+   const details=()=>record.extra.forEach(v=>td(a,v,1,'wrap detail'));
+   if(infoFirst)details();
+   for(let x=0;x<W;x++){
+    const k=y*20+x,v=record.static?d.staticValues()[x]:d.wall(y,x),cell=td(a,v,1,'boardcell');
+    if(board.floor.has(k)&&!record.static){
+     cells[k]=cell;if(!i&&tips[k])cell.classList.add('memo');
     }
    }
+   if(!infoFirst)details();
   }
-  if(d.after.length){td(row('sub'),t('접수 내역 · 계속|Register continued|受付明細・続き'),9);records(d.after)}
-  while(sheet.rows.length<33){let r=row();for(let j=0;j<9;j++)td(r)}
+  if(d.summary){const r=row('total');td(r,d.summary[0],1+W,'wrap');d.summary.slice(1).forEach(v=>td(r,v))}
+  if(d.foot)td(row('sub'),d.foot,N);
+  while(sheet.rows.length<29){let r=row();for(let j=0;j<N;j++)td(r)}
  }
- tabs();grid.scrollTo(keep?oldX:0,keep?oldY:0);paint();
+ // Keep long headings bounded to the visible portion on small displays.
+ for(const r of sheet.querySelectorAll('tr.title,tr.sub')){
+  const c=r.cells[1],v=c.textContent;c.textContent='';const el=element('div',v,'bandtext');c.append(el);
+ }
+ tabs();grid.scrollTo(keep?oldX:0,keep?oldY:0);paint();syncBands();
 }
 function complete(){return s.b.every(k=>board.targets[k])}
 function status(){
- $('#status').textContent=tr(Date.now()<ritualUntil?'ritual':complete()?(data.i===12?'done':'next'):'ready')
+ const active=Date.now()<ritualUntil;$('#status').classList.toggle('ritual',active);
+ $('#status').textContent=tr(active?'ritual':complete()?(data.i===12?'done':'next'):'ready')
 }
 function showNote(){
  const msg=data.i===0&&!modal.open?tips[s.p]:null;
@@ -285,8 +417,8 @@ function paint(){
  const i=data.i,done=complete();
  if(done&&data.clear===i){
   data.clear++;
-  if(i===11){ritualUntil=Date.now()+2200;clearTimeout(ritualTimer);ritualTimer=setTimeout(status,2220)}
-  if(i===12)data.pending=true;
+  if(i===11){ritualUntil=Date.now()+4000;data.ritualUntil=ritualUntil;clearTimeout(ritualTimer);ritualTimer=setTimeout(status,4020)}
+  s.h=[];if(i===12)data.pending=true;
   tabs();$('nav').lastElementChild.scrollIntoView({inline:'nearest',block:'nearest'})
  }
  sheet.querySelectorAll('.on,.sel').forEach(c=>c.classList.remove('sel','on'));
@@ -296,20 +428,20 @@ function paint(){
  }
  const a=cells[s.p],r=a.parentElement,j=i===11?4+s.p:a.cellIndex;
  a.classList.add('sel');r.cells[0].classList.add('on');sheet.rows[0].cells[j].classList.add('on');
- $('#address').textContent=String.fromCharCode(64+j)+r.rowIndex;$('#value').textContent=a.textContent;
- $('#undo').disabled=!s.h.length;status();save();revealCell();
+ $('#address').textContent=colName(j)+r.rowIndex;$('#value').textContent=a.textContent;
+ $('#undo').disabled=data.i<data.clear||!s.h.length;$('#reset').disabled=data.i<data.clear;status();save();revealCell();
  if(data.pending&&!modal.open)promotion()
 }
 function record(){s.h.push([s.p,s.b.slice()]);if(s.h.length>1500)s.h.shift()}
 function move(d){
- if(modal.open||data.pending)return;
+ if(modal.open||data.pending||data.i<data.clear)return;
  if(data.i===11&&(d!==-1||s.p!==2))return;
  const n=s.p+d,j=s.b.indexOf(n);
  if(!board.floor.has(n)||j>=0&&(!board.floor.has(n+d)||s.b.includes(n+d)))return;
  record();if(j>=0)s.b[j]+=d;s.p=n;paint()
 }
-function undo(){if(!modal.open&&s.h.length){[s.p,s.b]=s.h.pop();paint()}}
-function reset(){if(!modal.open){record();const a=fresh(data.i);s.p=a.p;s.b=a.b;paint()}}
+function undo(){if(!modal.open&&data.i>=data.clear&&s.h.length){[s.p,s.b]=s.h.pop();paint()}}
+function reset(){if(!modal.open&&data.i>=data.clear){record();const a=fresh(data.i);s.p=a.p;s.b=a.b;paint()}}
 function dialog(html){
  note.hidden=true;gesture=null;modal.innerHTML=html;modal.showModal();
 }
@@ -336,13 +468,13 @@ function codes(){
   const n=parseCode($('#import').value);
   if(n===null){$('#msg').textContent=tr('invalid');return}
   if(n>data.clear){
-   if(n===12){data.levels[11].p=1;data.levels[11].b=[0]}
-   data.clear=n;data.i=n;build()
+   restoreCleared(n);data.clear=n;data.i=n;build()
   }
   $('#export').value=makeCode(data.clear);$('#msg').textContent=tr('loaded')
  };
  $('#import').onkeydown=e=>{if(e.key==='Enter')$('#load').click()}
 }
+
 const grid=$('main'),sheet=grid.querySelector('table');
 let sheetZoom=1,gesture=null;
 const minZoom=0.5,maxZoom=2.5;
@@ -415,6 +547,7 @@ grid.addEventListener('pointerup',e=>{
 });
 grid.addEventListener('pointercancel',e=>{if(pen?.id===e.pointerId)pen=null});
 grid.addEventListener('lostpointercapture',e=>{if(pen?.id===e.pointerId)pen=null});
+
 $('#undo').onclick=undo;$('#reset').onclick=reset;$('#erase').onclick=erase;$('#codes').onclick=codes;
 $('#language').onchange=e=>{lang=e.target.value;try{localStorage.setItem(key+'.language',lang)}catch{}e.target.blur();build(true)};
 document.addEventListener('keydown',e=>{
@@ -424,8 +557,10 @@ document.addEventListener('keydown',e=>{
  else if((e.ctrlKey||e.metaKey)&&e.code==='KeyZ'){e.preventDefault();undo()}
  else if((e.ctrlKey||e.metaKey)&&e.shiftKey&&e.code==='KeyR'){e.preventDefault();reset()}
 });
-grid.addEventListener('scroll',showNote,{passive:true});
-window.addEventListener('resize',()=>{sizeSheet();if(!modal.open)requestAnimationFrame(revealCell)});
+grid.addEventListener('scroll',()=>{showNote();syncBands()},{passive:true});
+let compact=grid.clientWidth<=740;
+window.addEventListener('resize',()=>{const next=grid.clientWidth<=740;if(data.i===12&&next!==compact){compact=next;build(true)}else{compact=next;sizeSheet();if(!modal.open)requestAnimationFrame(revealCell)}});
 build();
+if(Date.now()<ritualUntil)ritualTimer=setTimeout(status,ritualUntil-Date.now()+20);
 
 </script></body></html>
