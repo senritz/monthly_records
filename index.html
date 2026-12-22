@@ -1,0 +1,431 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>월간 유통 내역</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#213933;background:#f5f7f6;font:14px/1.4 "Segoe UI","Malgun Gothic","Noto Sans CJK KR",sans-serif;height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden;user-select:none;-webkit-user-select:none;padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+header,.tools,.formula,nav,footer,.line{display:flex;align-items:center;flex:none;gap:10px}
+header{background:#175c4a;padding:9px 16px;color:white}header strong{font-size:15px;font-weight:600;letter-spacing:.01em}header select{margin-left:auto;font:inherit;font-size:13px;background:#175c4a;color:white;border:1px solid #ffffff65;border-radius:4px;padding:5px 7px}
+button{font:inherit;font-size:13px;background:transparent;color:inherit;border:1px solid transparent;border-radius:4px;cursor:pointer;padding:6px 10px;white-space:nowrap}button:hover:not(:disabled){background:#e3ece8}button:disabled{opacity:.4;cursor:default}button:focus-visible,select:focus-visible{outline:2px solid #6bc5aa}
+.tools{background:white;border-bottom:1px solid #cedad5;gap:3px;padding:4px 10px}.tools button+button{border-left:1px solid #e0e7e4;border-radius:0}#erase{margin-left:auto;color:#60756e}
+.formula{padding:5px 12px;color:#53645d;gap:8px}.formula output{border:1px solid #d1dad7;background:#fff;padding:3px 8px;border-radius:2px;font-size:13px}#address{min-width:65px;text-align:center}#value{flex:1}em{font:italic 16px Georgia}
+main{flex:1;overflow:auto;min-height:0;background:white;touch-action:none;overscroll-behavior:contain;-webkit-touch-callout:none;overflow-anchor:none}
+table{table-layout:fixed;border-spacing:0;border-collapse:separate;font-variant-numeric:tabular-nums;width:100%;min-width:740px}
+col:first-child{width:42px}col:nth-child(2){width:21%}
+td,th{border-right:1px solid #d9e1de;border-bottom:1px solid #d9e1de;background:#fff;height:30px;text-align:right;padding:3px 9px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+th{background:#edf2ef;color:#52645c;position:sticky;left:0;font-weight:400;text-align:center;font-size:12px;z-index:3;padding:0}
+tr:first-child th{top:0;left:auto;z-index:4;height:24px;border-top:1px solid #d9e1de}tr:first-child th:first-child{left:0;z-index:5}
+td:first-of-type{text-align:left}tr.strip td{background:#f7faf9}tr.head td{background:#326759;color:white;font-size:12px;font-weight:600;white-space:normal;overflow-wrap:anywhere}tr.title td{height:47px;font-size:18px;font-weight:650;color:#164e40;padding:6px 12px;white-space:normal}
+tr.sub td{color:#49635b;background:#edf4f0;font-size:12px;font-weight:500;text-align:left;white-space:normal}
+td.wrap{white-space:normal;overflow-wrap:anywhere;text-align:left}td.mid{text-align:center}th.on{background:#c9e4d9;color:#0f6249;font-weight:600}
+td.sel{outline:2px solid #098257;outline-offset:-2px;position:relative;background:#e4f4ec!important;z-index:1}td.sel:after{content:'';width:5px;height:5px;background:#098257;position:absolute;right:0;bottom:0}
+td.memo{position:relative}td.memo:before{content:'';position:absolute;top:0;right:0;border-top:7px solid #c14438;border-left:7px solid transparent}
+#note{position:fixed;z-index:9;max-width:min(305px,92vw);padding:11px 14px;border:1px solid #c6ad63;background:#fff6cc;box-shadow:1px 3px 8px #1d30271a;font-size:13px;line-height:1.6;white-space:pre-line;pointer-events:none;color:#453e28;overflow-wrap:anywhere}
+nav{gap:0;overflow-x:auto;touch-action:pan-x;background:#edf2ef;border-top:1px solid #ccd7d2;scrollbar-width:thin}nav button{border-radius:0;border-right:1px solid #ccd7d2;height:42px;padding:0 17px}nav .active{color:#0a6b4c;background:white;font-weight:600;box-shadow:inset 0 -3px #11815b}
+footer{background:#e2ebe7;padding:4px 13px;min-height:27px;font-size:12px;color:#285649}#save{margin-left:auto}
+dialog{width:min(410px,94vw);background:white;color:#213933;padding:20px;border:1px solid #bccfc6;border-radius:6px;box-shadow:0 15px 55px #00150f33;max-height:92dvh}dialog::backdrop{background:#05261f55}dialog h2{font-size:16px;margin:0 0 16px}dialog p{line-height:1.65;white-space:pre-line}dialog button{border-color:#c7d5d0;min-width:65px}dialog .primary,dialog .primary:hover:not(:disabled){background:#13694f;color:white}dialog input{min-width:0;width:100%;padding:8px;font:16px monospace;border:1px solid #adc2b9;border-radius:3px;user-select:text;-webkit-user-select:text}.line{margin:12px 0}.actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}#promotion{text-align:center;padding:30px 16px}#promotion strong{font-size:20px;color:#147253}#promotion button{margin-top:12px;min-width:100px}.noise{font:18px/1.2 monospace;white-space:pre;overflow:hidden;letter-spacing:3px;text-shadow:3px 1px #ad676e,-2px 0 #709bb3;transform:skew(-7deg);padding:20px 6px}
+body.ended{filter:invert(1)}body.ended dialog{filter:invert(1)}html:has(body.ended){background:#0a0809}
+@media(max-width:740px){
+header{padding:6px 9px;gap:4px}header strong{font-size:13px}header select{font-size:12px;padding:5px 3px}.tools{padding:4px 3px;gap:0;justify-content:space-between}.tools button{font-size:clamp(10px,3vw,13px);padding:7px 4px}#erase{margin-left:0}.formula{padding:4px 7px}
+table{min-width:318px;font-size:12px}col:first-child{width:26px}col:nth-child(2){width:24%}td,th{height:29px;padding:2px 3px}th{font-size:10px}tr.title td{font-size:15px;height:39px;padding:5px 7px}tr.head td{font-size:10px;line-height:1.2;padding:4px 2px}tr.sub td{font-size:11px;padding:4px}td.wrap{font-size:11px}nav button{padding:0 12px;font-size:12px}footer{padding:4px 8px;font-size:11px}#note{font-size:12px;padding:8px 10px}
+}
+@media(max-height:490px){header{padding:3px 8px}header select{padding:2px}.tools{padding:0 5px}.formula{padding:2px 7px}nav button{height:31px}footer{min-height:20px;padding:2px 8px}#note{font-size:11px;line-height:1.3;padding:5px 8px}}
+@media(max-width:740px){html[lang=en] .report col:nth-child(n+5):nth-child(-n+7){width:49px}html[lang=en] .report td.mid{font-size:11px;padding:1px}tr.head td{overflow-wrap:anywhere}td.wrap{line-height:1.32}td.memo:before{border-top-width:6px;border-left-width:6px}}
+</style></head>
+<body><header><strong id="book"></strong><select id="language" aria-label="Language"><option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option></select></header>
+<div class="tools"><button id="undo"></button><button id="reset"></button><button id="codes"></button><button id="erase"></button></div>
+<div class="formula"><output id="address"></output><em>ƒx</em><output id="value"></output></div>
+<main><table></table></main><aside id="note" hidden></aside><nav></nav><footer><span id="status" role="status"></span><span id="save"></span></footer>
+<dialog id="modal"></dialog>
+
+<script>
+const maps=[["@001002", "0000000", "00#0#00", "0001002", "0000000"], ["#000220#", "@1000000", "0#0000#0", "00101#00", "0#002000", "000#0###"], ["0000000#", "00000122", "0200@000", "000#0#01", "0000#000", "0001000#", "##000000"], ["00#00@0", "00#200#", "2##000#", "0000010", "0#1#000", "1200010", "0200#0#"], ["00#00##", "0002010", "200##00", "###001@", "0210010", "#2000##"], ["00000#0", "0#02102", "0#10#2#", "0000#20", "00101@#", "#000000"], ["0000#200", "#00001##", "#0002@02", "0101#02#", "0000#010", "0000#000"], ["00200100", "00#0#000", "#000##00", "0##00000", "0##00##2", "000#1#01", "0200201@"], ["000000", "011100", "00@##2", "0#0#00", "000122", "#02000"], ["20##000", "000#000", "0#01002", "100#1##", "000200@", "#00##10", "0000000", "#020000"], ["000@00", "020###", "000#00", "000000", "02##00", "01#000", "01000#", "0#0102"], ["81@"], ["@100002", "0#000#0", "#02000#", "0#2#000", "000#000", "0000#2#", "011#010", "0000000"]];
+const alphabet='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%&*+-_';
+const radix=alphabet.length;
+function codeCheck(body){
+ let h=2166136261;
+ for(let i=0;i<body.length;i++)h=Math.imul(h^body.charCodeAt(i),16777619)>>>0;
+ let out='';for(let i=0;i<3;i++){out+=alphabet[h%radix];h=Math.floor(h/radix)}return out;
+}
+function makeCode(n){
+ const random=new Uint32Array(6);
+ // Salt always includes a letter, digit and special character.
+ if(globalThis.crypto?.getRandomValues)crypto.getRandomValues(random);else for(let i=0;i<6;i++)random[i]=Math.floor(Math.random()*4294967296);
+ const sources=['ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz','23456789','!@#$%&*+-_',alphabet,alphabet,alphabet];
+ let salt=[...random].map((v,i)=>sources[i][v%sources[i].length]);
+ for(let i=5;i>0;i--){let j=random[i]%(i+1);[salt[i],salt[j]]=[salt[j],salt[i]]}
+ salt=salt.join('');
+ const body=salt+alphabet[(n+alphabet.indexOf(salt[0])+alphabet.indexOf(salt[5]))%radix];
+ return body+codeCheck('D13'+body);
+}
+function parseCode(value){
+ const c=value.trim();if(c.length!==10||[...c].some(ch=>!alphabet.includes(ch)))return null;
+ const body=c.slice(0,7);
+ if(c.slice(7)!==codeCheck('D13'+body))return null;
+ const n=(alphabet.indexOf(body[6])-alphabet.indexOf(body[0])-alphabet.indexOf(body[5])+2*radix)%radix;
+ return n<=12?n:null;
+}
+const $=q=>document.querySelector(q), key='distribution.records.v1';
+const preferred=(navigator.language||'en').slice(0,2);
+let lang=['ko','ja'].includes(preferred)?preferred:'en';
+try{let l=localStorage.getItem(key+'.language');if(['ko','ja','en'].includes(l))lang=l}catch{}
+const t=str=>{let a=str.split('|');return a[{ko:0,en:1,ja:2}[lang]]??a[0]};
+const tabsText=[
+'전표|Voucher|伝票','선적기록|Shipping log|船積記録','통관서류|Customs|通関書類',
+'전표|Voucher|伝票','선적기록|Shipping log|船積記録','통관서류|Customs|通関書類',
+'마약류 통관|Narcotics clearance|麻薬類通関','신고접수현황|Reports received|届出受理状況','택배 접수목록|Parcel register|宅配便受付一覧',
+'물품 검수대장|Inspection log|物品検収台帳','관측기록|Observations|観測記録','실종자 현황|Missing persons|行方不明者状況','국가별 재고|Stock by country|国別在庫'];
+const titles=['매입 전표|Purchase voucher|仕入伝票','수입 화물 선적기록|Inbound shipment log|輸入貨物船積記録','수입 통관 명세서|Import declaration|輸入通関明細書',
+'매입 전표|Purchase voucher|仕入伝票','수입 화물 선적기록|Inbound shipment log|輸入貨物船積記録','수입 통관 명세서|Import declaration|輸入通関明細書',
+'마약류 수입 및 통관 허가서|Narcotics import and customs permit|麻薬類輸入・通関許可書',
+'20XX년 12월 행방불명자 신고접수현황|Missing person reports · December 20XX|20XX年12月 行方不明者届出受理状況',
+'택배 접수목록|Parcel acceptance register|宅配便受付一覧','물품 검수대장|Goods inspection register|物品検収台帳',
+'현장 관측기록|Site observation log|現地観測記録','실종자 현황|Missing persons report|行方不明者状況報告','국가별 재고 관리대장|Inventory by country|国別在庫管理台帳'];
+const revealed=['조달 전표|Procurement voucher|調達伝票','운반 기록|Transport log|搬送記録','반입 명세서|Intake declaration|搬入明細書','납치 대상 매입 전표|Abductee purchase voucher|拉致対象仕入伝票','피랍자 운반 기록|Captive transport log|被拉致者搬送記録','인체 분할 명세서|Human remains manifest|人体分割明細書','의식용 약물 반입 허가서|Ritual drug intake permit|儀式用薬物搬入許可書','20XX년 12월 회수 대상 신고접수현황|Recovery reports · December 20XX|20XX年12月 回収対象届出受理状況','분할 배송목록|Distribution of remains|分割配送一覧','제물 및 주구 검수대장|Offerings and ritual implements|供物・呪具検収台帳','의식 관측기록|Ritual observation log|儀式観測記録','희생자 현황|Sacrifice report|犠牲者状況報告','국가별 인적 재고 관리대장|Human inventory by country|国別人間在庫管理台帳'];
+const ui={
+ book:'월간 유통 내역|Monthly Distribution Records|月次取引明細',undo:'↶ 실행 취소|↶ Undo|↶ 元に戻す',reset:'시트 초기화|Reset sheet|シートをリセット',codes:'세이브 코드|Save code|セーブコード',erase:'기억 초기화|Erase memory|記憶を消去',
+ ready:'준비|Ready|準備完了',saved:'자동 저장됨|Saved|保存済み',fail:'저장 불가|Save unavailable|保存不可',done:'완료|Complete|完了',next:'완료 · 다음 시트 열림|Complete · Next sheet unlocked|完了・次のシートを解放',
+ ritual:'희생 의식 성공|Sacrificial ritual successful|生贄の儀式に成功',
+ congrats:'축하합니다!|Congratulations!|おめでとうございます！',promoted:'혹성 12742의 관리자로 승진하셨습니다!|You’ve been promoted to administrator of Planet 12742!|惑星12742の管理者に昇進しました！',
+ ok:'확인|OK|OK',cancel:'취소|Cancel|キャンセル',close:'닫기|Close|閉じる',confirm:'모든 진행 기록을 지우고 처음부터 시작하시겠습니까?|Erase all progress and start over?|進行状況をすべて消去し、最初からやり直しますか？',
+ codeinfo:'클리어 기록만 옮깁니다. 진행 중인 위치는 포함되지 않습니다.|Only completed sheets transfer. Moves in progress stay on this device.|クリア記録のみを引き継ぎます。プレイ途中の位置は含まれません。',copy:'복사|Copy|コピー',copied:'복사했습니다.|Copied.|コピーしました。',manual:'코드를 선택해 복사하세요.|Select and copy the code.|コードを選択してコピーしてください。',load:'불러오기|Load|読込',enter:'코드 입력|Enter code|コード入力',invalid:'코드를 확인하세요.|Check the code.|コードをご確認ください。',loaded:'클리어 기록을 불러왔습니다.|Progress loaded.|クリア記録を読み込みました。'
+};
+const tr=k=>t(ui[k]);
+const tips={
+0:'방향키 또는 한 손가락 스와이프로 이동하세요.\n두 손가락으로 시트를 끌거나, 벌리고 오므려 확대·축소할 수 있습니다.|Move with arrow keys or swipe with one finger.\nDrag with two fingers to pan. Pinch to zoom.|矢印キーか指1本のスワイプで移動します。\n指2本でシートをドラッグ、ピンチで拡大・縮小できます。',
+1:'문자나 두 자리 이상의 숫자가 있는 셀은 편집할 수 없습니다. 0은 빈칸입니다.|Text and multi-digit numbers cannot be edited. A 0 is an empty cell.|文字や2桁以上の数値は編集できません。0は空きマスです。',
+2:'오른쪽으로 이동해 1을 밀어 보세요. 한 번에 하나씩 밀 수 있습니다.|Move right to push the 1. Push one at a time.|右に移動して1を押してください。一度に押せるのは1つです。',
+4:'1을 한 자리 짝수(2, 4, 6, 8)에 밀어 넣으세요. 합친 숫자를 다시 밀면 1이 분리됩니다.|Push 1 onto 2, 4, 6 or 8. Push the sum again to move the 1 off it.|1を2、4、6、8のいずれかに押し込んでください。合計値を押すと1が分かれます。',
+62:'모든 1을 짝수에 합치면 다음 시트가 열립니다.|Match every 1 with an even number to unlock the next sheet.|すべての1を偶数に重ねると次のシートが開きます。'};
+const pad=n=>String(n).padStart(2,'0'),date=d=>'20XX.12.'+pad(d);
+const goods=['면직물|Cotton cloth|綿織物','고무 패킹|Rubber seals|ゴムパッキン','유리병|Glass bottles|ガラス瓶','강철 볼트|Steel bolts|鋼製ボルト','목재 상자|Wooden cases|木箱','절연 테이프|Insulating tape|絶縁テープ','여과지|Filter paper|ろ紙','황동관|Brass tubing|真鍮管','완충재|Padding|緩衝材','포장지|Wrapping paper|包装紙','사무용품|Stationery|事務用品','도자기|Ceramics|陶器'];
+const destinations=['해송|Haesong|海松','서림|Seorim|西林','청원|Cheongwon|清原','운산|Unsan|雲山','백령|Baengnyeong|白嶺'];
+const nation=['대한민국|South Korea|韓国','일본|Japan|日本','캐나다|Canada|カナダ','프랑스|France|フランス','브라질|Brazil|ブラジル','독일|Germany|ドイツ','호주|Australia|オーストラリア','이탈리아|Italy|イタリア'];
+const counts=[[51720431,19802,30165],[123854702,57412,132081],[41120788,30162,27085],[68304712,54803,51964],[212617901,203182,126402],[83512804,57102,84600],[27102003,24703,15401],[58952127,31026,53601]];
+const artifacts=['은제 용기|Silver vessel|銀製容器','각인 석판|Engraved slab|刻印石板','흑색 직물|Black cloth|黒布','봉인 용기|Sealed vessel|封印容器','산양|Goat|山羊','향로|Censer|香炉','골제 바늘|Bone needle|骨針','제제 N–17|Compound N–17|製剤 N–17'];
+const observations=['관측 인원|Observers|観測員','음성 수|Voices|音声数','그림자 수|Shadows|影の数','광원 수|Light sources|光源数','발자국 수|Footprints|足跡数','반향 횟수|Echoes|反響回数','진동 횟수|Tremors|振動回数','응답 횟수|Responses|応答回数'];
+function doc(i){
+ const end=data.ended,word=(a,b)=>t(end?b:a),port=t('해진항|Haejin Port|海津港'),from=t('연화항|Yeonhwa Port|蓮花港');
+ const products=[word('시료|Sample|試料','혈액|Blood|血液'),word('피혁|Leather|皮革','인피|Human skin|人皮'),word('유기성 가공품|Processed organic goods|有機加工品','인체 잔여물|Human remains|人体残留物')];
+ const item=word('품목|Item|品目','대상|Subject|対象'),qty=t('수량|Quantity|数量'),mass=t('순중량|Net weight|正味重量'),record=t('관리번호|Reference|管理番号');
+ const list=[],after=[], add=(...values)=>list.push(values),details=(...values)=>after.push(values);
+ const marks=['A','B','C','D','E','F','G','H'];
+ let labels=goods.slice(0,8).map(t),fields=marks.map(x=>x+'–01'),label=item,section=t('구역별 수량|Units by zone|区画別数量'),meta='';
+ const ref=i<3?'TR–1203':'TR–1211';
+ if(i<6){
+  const type=i%3;
+  const category=i===3?word('고등 영장류|Higher primate|高等霊長類','납치 대상자|Abductee|拉致対象者'):i===4?word('유기성 화물|Organic cargo|有機性貨物','피랍자|Captive|被拉致者'):t(goods[0]);
+  const day=(i<3?3:11)+type;
+  meta=date(day)+'　/　'+ref+'　/　'+[t('매입|Purchase|仕入'),t('선적|Shipment|船積'),t('통관 완료|Cleared|通関済')][type];
+  if(type===0){
+   add(item,qty,t('단가|Unit price|単価'),t('금액|Amount|金額'));
+   add(category,i===3?'01':'24',i===3?'82,000':'1,200',i===3?'82,000':'28,800');
+   add(t(goods[1]),'36','320','11,520');add(t(goods[2]),'48','160','7,680');
+   fields=marks.map(x=>x+'–12');
+  }else if(type===1){
+   add(item,t('선적지|Origin|船積港'),t('목적지|Destination|仕向港'),mass);
+   add(category,from,port,i===4?'63.0 kg':'96.0 kg');add(t(goods[1]),from,port,'18.0 kg');add(t(goods[2]),from,port,'12.0 kg');
+   section=t('선창별 적재 수량|Units by hold|船倉別積載数');fields=marks.map(x=>'H–'+x);
+  }else{
+   add(item,qty,t('도착지|Arrival|到着地'),t('처리 상태|Status|処理状況'));
+   const batch=i===5?[[products[1],'3.5 kg'],[products[2],'54.8 kg'],[products[0],'4.5 L']]:goods.slice(0,3).map((g,j)=>[t(g),['96.0 kg','18.0 kg','12.0 kg'][j]]);
+   for(const [name,v] of batch)add(name,v,port,t('수리|Accepted|受理'));
+   section=t('검사 구역별 신고 건수|Declarations by inspection zone|検査区画別申告件数');
+  }
+  if(i===3||i===4)labels[0]=category;
+  if(i===5)labels.splice(0,3,products[1],products[2],products[0]);
+ }else if(i===6){
+  meta=date(14)+'　/　N–17–042　/　'+port;
+  add(t('원료 식물|Source plant|原料植物'),t('유효 성분|Active compound|有効成分'),t('약리작용|Effects|薬理作用'),t('허가량|Permitted|許可量'));
+  add(t('은맥초|Silvervein herb|銀脈草'),t('네루바신|Neruvacine|ネルバシン'),t('환각 · 진통|Hallucination · analgesia|幻覚・鎮痛'),'18.0 g');
+  add(t('제제 N–17|Compound N–17|製剤 N–17'),'N–17 / 4.2%',word('연구용|Research|研究用','의식용|Ritual use|儀式用'),t('허가|Approved|許可'));
+  label=t('허가번호|Permit no.|許可番号');labels=marks.map((_,j)=>'N–17–0'+(42+j));fields=marks.map(x=>'P–'+x);section=t('보관 구역별 제제 수량|Preparation units by storage zone|保管区画別製剤数量');
+ }else if(i===7){
+  meta=t('접수일 기준　/　단위 · 건|By filing date　/　Cases|受理日基準　/　単位・件');
+  add(t('기간|Period|期間'),t('접수|Filed|受理'),t('종결|Closed|解決'),word('미해결|Open|未解決','회수|Recovered|回収'));
+  [['12.01 – 12.10','120','118','02'],['12.11 – 12.20','146','142','04'],['12.21 – 12.31','132','130','02'],[t('합계|Total|合計'),'398','390','08']].forEach(r=>add(...r));
+  section=t('접수처별 일일 집계|Daily reports by office|窓口別日次集計');label=t('접수일|Filed on|受理日');labels=marks.map((_,j)=>'12.'+pad(21+j));fields=marks.map(x=>x+'–03');
+ }else if(i===8){
+  meta='20XX.12　/　'+t('국내 배송|Domestic delivery|国内配送');
+  section=t('배송 구역별 접수 건수|Parcels by delivery zone|配送区画別受付件数');label=t('접수일|Filed on|受付日');
+  labels=marks.map((_,j)=>'12.'+pad(data.day+j));fields=marks.map(x=>'D–'+x);
+  const head=[t('발송일|Sent|発送日'),item,qty,t('발송지|From|発送元'),t('목적지|To|宛先')];
+  add(...head);details(...head);
+  const output=[];let serial=0;
+  for(let d=0;d<5;d++){
+   for(let n=0;n<10;n++){
+    const special=d%2===0&&n%2===1,kind=d/2,j=(n>>1),id=serial++;
+    output.push([date(data.day+d),special?products[kind]:t(goods[(id+4)%goods.length]),special?['0.9 L','0.7 kg','10.96 kg'][kind]:(12+id)+' kg',special?port:t(['동주|Dongju|東州','남천|Namcheon|南川','문정|Munjeong|文井'][id%3]),special?t(destinations[j]):t(['상원|Sangwon|上原','북항|North Port|北港','서호|Seoho|西湖'][id%3])]);
+   }
+  }
+  list.push(...output.slice(0,3));after.push(...output.slice(3));
+ }else if(i===9){
+  meta='20XX.12.31　/　R–05　/　'+t('중앙 집결지|Central receiving site|中央集積所');
+  add(t('인계처|Transfer points|引渡元'),destinations.map(t).join(' · '));
+  add(item,t('검수 기준|Check|検収基準'),t('판정|Result|判定'));
+  add(t(artifacts[4]),t('생존 여부|Vital signs|生存確認'),t('생존|Alive|生存'));
+  add(t(artifacts[1]),t('문양 대조|Markings|紋様照合'),t('일치|Match|一致'));
+  labels=artifacts.map(t);fields=t('입고,검수,불량,보류,반품,봉인,인계,잔량|In,Check,Fault,Hold,Back,Seal,Out,Left|入庫,検収,不良,保留,返品,封印,引渡,残数').split(',');section=t('검수 수량|Inspected units|検収数量');
+ }else if(i===10){
+  meta='20XX.12.31　/　R–05　/　23:30 – 23:55';
+  add(t('시각|Time|時刻'),t('관측 인원|Observers|観測員'),t('음성 수|Voices|音声数'),t('그림자 수|Shadows|影の数'));
+  add('23:40','03','00','03');add('23:45','03','01','03');add('23:50','02','02','03');add('23:55','01','03','03');
+  section=t('지점별 관측값|Readings by station|地点別観測値');label=t('관측 항목|Reading|観測項目');labels=observations.map(t);fields=marks.map(x=>'R–'+x);
+ }else if(i===11){
+  meta='20XX.01.01　/　'+t('전월 이월 보고|Previous month carryover|前月繰越報告');
+  label=word('실종자 수|Missing persons|行方不明者数','희생자 수|Sacrifices|犠牲者数');
+ }else{
+  meta='20XX.01.01　/　'+t('월초 잔량 기준|Opening balance|月初残高基準');
+  add(t('국가명|Country|国名'),word('재고량|Stock|在庫量','인구|Population|人口'),word('수입|Imports|輸入','출생|Births|出生'),word('손실|Losses|損失','사망|Deaths|死亡'));
+  nation.forEach((x,j)=>add(t(x),...counts[j].map(n=>n.toLocaleString('en-US'))));
+  label=t('국가명|Country|国名');labels=nation.map(t);fields=marks.map(x=>x+'–13');section=t('관리 구역별 조정 수량|Adjustments by zone|管理区画別調整数');
+ }
+ return {title:t((end?revealed:titles)[i]),meta,section,list,after,fields,label,labels}
+}
+function layout(i){
+ const floor=new Set(),targets={},boxes=[];let p,n=0;
+ maps[i].forEach((r,y)=>[...r].forEach((v,x)=>{
+  const k=y*20+x;if(v==='#')return;floor.add(k);
+  if(v==='@')p=k;if(v==='1')boxes.push(k);
+  if(v==='2'||v==='8')targets[k]=v==='8'?8:2*((i+n++)%4+1);
+ }));
+ return {p,floor,targets,boxes}
+}
+const boards=maps.map((_,i)=>layout(i));
+function fresh(i){const a=boards[i];return {p:a.p,b:a.boxes.slice(),h:[]}}
+function newGame(){return {i:0,clear:0,day:15+Math.floor(Math.random()*9),ended:false,pending:false,levels:maps.map((_,i)=>fresh(i))}}
+let data=newGame(),s,board,cells={},ritualUntil=0,ritualTimer=0,saveOK=true;
+try{
+ const o=JSON.parse(localStorage.getItem(key));
+ if(o&&o.levels?.length===13&&Number.isInteger(o.i)&&o.i>=0&&o.i<13&&o.i<=o.clear&&o.clear<=13&&o.levels.every((a,i)=>boards[i].floor.has(a.p)&&a.b.length===boards[i].boxes.length&&a.b.every(x=>boards[i].floor.has(x))&&Array.isArray(a.h)))data=o
+}catch{}
+function save(){
+ try{localStorage.setItem(key,JSON.stringify(data));saveOK=true}catch{saveOK=false}
+ $('#save').textContent=tr(saveOK?'saved':'fail')
+}
+const modal=$('#modal'),note=$('#note');
+function element(tag,txt,cl){const el=document.createElement(tag);if(txt!=null)el.textContent=txt;if(cl)el.className=cl;return el}
+function row(cl=''){
+ const r=sheet.insertRow();r.className=cl;r.append(element('th',r.rowIndex||''));return r
+}
+function td(r,v='',span=1,cls=''){let a=r.insertCell();a.textContent=v;a.colSpan=span;a.className=cls;return a}
+function records(list){
+ list.forEach((vals,n)=>{
+  let r=row(n===0?'head':n%2?'':'strip');
+  let spans={2:[2,7],3:[3,3,3],4:[3,2,2,2],5:[1,2,2,2,2]}[vals.length];
+  if(data.i===12)spans=[1,3,3,2];
+  vals.forEach((v,j)=>td(r,v,spans[j],'wrap'));
+ })
+}
+function tabs(){
+ const nav=$('nav');nav.replaceChildren();
+ for(let i=0;i<=Math.min(12,data.clear);i++){
+  const a=element('button',pad(i+1)+' '+t(tabsText[i]),i===data.i?'active':'');
+  a.onclick=()=>{if(!modal.open){data.i=i;build()}};nav.append(a)
+ }
+ const el=nav.querySelector('.active');el.scrollIntoView({block:'nearest',inline:'nearest'})
+}
+function sizeSheet(){
+ const w=grid.clientWidth;
+ sheet.style.width=Math.max(w,w<=740?318:740)+'px';
+}
+function build(keep=false){
+ const i=data.i, d=doc(i);s=data.levels[i];board=boards[i];cells={};gesture=null;
+ const oldX=grid.scrollLeft,oldY=grid.scrollTop;
+ document.body.classList.toggle('ended',data.ended);
+ document.documentElement.lang=lang;document.title=$('#book').textContent=tr('book');$('#language').value=lang;
+ for(const k of ['undo','reset','codes','erase'])$('#'+k).textContent=tr(k);
+ sheet.innerHTML='<colgroup>'+'<col>'.repeat(10)+'</colgroup><tbody></tbody>';
+ sizeSheet();sheet.classList.toggle('report',i===11);
+ const head=row();for(let j=0;j<9;j++)head.append(element('th',String.fromCharCode(65+j)));
+ td(row('title'),d.title,9);td(row('sub'),d.meta,9);
+ if(i===11){
+  for(let n=0;n<24;n++){
+   let r=row();
+   if(n===2){
+    td(r,d.label,3,'wrap');for(let j=0;j<3;j++)cells[j]=td(r,'',1,'mid');for(let j=0;j<3;j++)td(r);
+   }else for(let j=0;j<9;j++)td(r);
+  }
+ }else{
+  records(d.list);td(row('sub'),d.section,9);
+  let r=row('head');[d.label,...d.fields].forEach(v=>td(r,v));
+  for(let y=0;y<8;y++){
+   const a=row(y%2?'strip':'');td(a,d.labels[y],1,'wrap');
+   for(let x=0;x<8;x++){
+    const k=y*20+x,cell=td(a,12+(i*41+x*13+y*17)%77);
+    if(board.floor.has(k)){
+     cells[k]=cell;if(!i&&tips[k])cell.classList.add('memo')
+    }
+   }
+  }
+  if(d.after.length){td(row('sub'),t('접수 내역 · 계속|Register continued|受付明細・続き'),9);records(d.after)}
+  while(sheet.rows.length<33){let r=row();for(let j=0;j<9;j++)td(r)}
+ }
+ tabs();grid.scrollTo(keep?oldX:0,keep?oldY:0);paint();
+}
+function complete(){return s.b.every(k=>board.targets[k])}
+function status(){
+ $('#status').textContent=tr(Date.now()<ritualUntil?'ritual':complete()?(data.i===12?'done':'next'):'ready')
+}
+function showNote(){
+ const msg=data.i===0&&!modal.open?tips[s.p]:null;
+ note.hidden=!msg;if(!msg)return;
+ const rect=cells[s.p].getBoundingClientRect(),area=grid.getBoundingClientRect();
+ if(rect.bottom<area.top+20||rect.top>area.bottom||rect.right<area.left||rect.left>area.right){note.hidden=true;return}
+ note.textContent=t(msg);const h=note.offsetHeight,w=note.offsetWidth;
+ note.style.left=Math.max(area.left+4,Math.min(rect.right-12,area.right-w-4))+'px';
+ let top=rect.bottom+6;if(top+h>area.bottom&&rect.top-h-6>=area.top)top=rect.top-h-6;
+ if(top+h>area.bottom&&rect.top-h-6<area.top)top=rect.top>innerHeight/2?rect.top-h-6:rect.bottom+6;
+ note.style.top=Math.max(2,Math.min(innerHeight-h-3,top))+'px'
+}
+function revealCell(){
+ const rect=cells[s.p].getBoundingClientRect(),area=grid.getBoundingClientRect(),top=sheet.rows[0].getBoundingClientRect().bottom,left=sheet.rows[1].cells[0].getBoundingClientRect().right;
+ if(rect.top<top||rect.bottom>area.top+grid.clientHeight)grid.scrollTop+=rect.top-(top+area.bottom-rect.height)/2;
+ if(rect.left<left-0.5||rect.right>area.left+grid.clientWidth+.5)grid.scrollLeft+=rect.left-(left+area.right-rect.width)/2;
+ showNote()
+}
+function paint(){
+ const i=data.i,done=complete();
+ if(done&&data.clear===i){
+  data.clear++;
+  if(i===11){ritualUntil=Date.now()+2200;clearTimeout(ritualTimer);ritualTimer=setTimeout(status,2220)}
+  if(i===12)data.pending=true;
+  tabs();$('nav').lastElementChild.scrollIntoView({inline:'nearest',block:'nearest'})
+ }
+ sheet.querySelectorAll('.on,.sel').forEach(c=>c.classList.remove('sel','on'));
+ for(const k of board.floor){
+  let v=(board.targets[k]||0)+Number(s.b.includes(k));
+  cells[k].textContent=i===11?(k===s.p?t('명|people|名'):v||''):v;
+ }
+ const a=cells[s.p],r=a.parentElement,j=i===11?4+s.p:a.cellIndex;
+ a.classList.add('sel');r.cells[0].classList.add('on');sheet.rows[0].cells[j].classList.add('on');
+ $('#address').textContent=String.fromCharCode(64+j)+r.rowIndex;$('#value').textContent=a.textContent;
+ $('#undo').disabled=!s.h.length;status();save();revealCell();
+ if(data.pending&&!modal.open)promotion()
+}
+function record(){s.h.push([s.p,s.b.slice()]);if(s.h.length>1500)s.h.shift()}
+function move(d){
+ if(modal.open||data.pending)return;
+ if(data.i===11&&(d!==-1||s.p!==2))return;
+ const n=s.p+d,j=s.b.indexOf(n);
+ if(!board.floor.has(n)||j>=0&&(!board.floor.has(n+d)||s.b.includes(n+d)))return;
+ record();if(j>=0)s.b[j]+=d;s.p=n;paint()
+}
+function undo(){if(!modal.open&&s.h.length){[s.p,s.b]=s.h.pop();paint()}}
+function reset(){if(!modal.open){record();const a=fresh(data.i);s.p=a.p;s.b=a.b;paint()}}
+function dialog(html){
+ note.hidden=true;gesture=null;modal.innerHTML=html;modal.showModal();
+}
+function close(){modal.close();modal.replaceChildren();showNote()}
+modal.addEventListener('cancel',e=>{e.preventDefault();if(!data.pending)close()});
+function promotion(){
+ dialog('<div id="promotion"><strong>'+tr('congrats')+'</strong><p>'+tr('promoted')+'</p><button class="primary" id="accept">'+tr('ok')+'</button></div>');
+ $('#accept').onclick=()=>{data.pending=false;data.ended=true;close();build(true)}
+}
+function erase(){
+ dialog('<h2>'+tr('erase')+'</h2><p>'+tr('confirm')+'</p><div class="actions"><button id="cancel">'+tr('cancel')+'</button><button id="confirm" class="primary">'+tr('ok')+'</button></div>');
+ $('#cancel').onclick=close;$('#confirm').onclick=()=>{
+  clearTimeout(ritualTimer);ritualUntil=0;close();data=newGame();sheetZoom=1;sheet.style.zoom='1';build()
+ }
+}
+function codes(){
+ if(data.ended){
+  dialog('<h2>'+tr('codes')+'</h2><div class="noise" aria-hidden="true">▓▒  ▒╱╱  ▯▯   ▓▒▓░<br>▚▚ ── ╳   ▚▚██▓<br>▒ ░░ ▒ ▒ ░░ ▒ ░░ ▒</div><div class="actions"><button id="close">'+tr('close')+'</button></div>');$('#close').onclick=close;return
+ }
+ dialog('<h2>'+tr('codes')+'</h2><p>'+tr('codeinfo')+'</p><div class="line"><input id="export" readonly aria-label="'+tr('codes')+'"><button id="copy">'+tr('copy')+'</button></div><div class="line"><input id="import" autocomplete="off" spellcheck="false" autocapitalize="off" placeholder="'+tr('enter')+'"><button id="load" class="primary">'+tr('load')+'</button></div><p role="status" id="msg"></p><div class="actions"><button id="close">'+tr('close')+'</button></div>');
+ $('#export').value=makeCode(data.clear);$('#close').onclick=close;
+ $('#copy').onclick=async()=>{const f=$('#export'),m=$('#msg');try{await navigator.clipboard.writeText(f.value);m.textContent=tr('copied')}catch{f.select();m.textContent=tr('manual')}};
+ $('#load').onclick=()=>{
+  const n=parseCode($('#import').value);
+  if(n===null){$('#msg').textContent=tr('invalid');return}
+  if(n>data.clear){
+   if(n===12){data.levels[11].p=1;data.levels[11].b=[0]}
+   data.clear=n;data.i=n;build()
+  }
+  $('#export').value=makeCode(data.clear);$('#msg').textContent=tr('loaded')
+ };
+ $('#import').onkeydown=e=>{if(e.key==='Enter')$('#load').click()}
+}
+const grid=$('main'),sheet=grid.querySelector('table');
+let sheetZoom=1,gesture=null;
+const minZoom=0.5,maxZoom=2.5;
+function touchPair(touches){
+ const a=touches[0],b=touches[1],r=grid.getBoundingClientRect();
+ return {x:(a.clientX+b.clientX)/2-r.left,y:(a.clientY+b.clientY)/2-r.top,
+  distance:Math.max(1,Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY))};
+}
+function beginMulti(touches){
+ // Once a second finger touches the sheet, no finger in this gesture
+ // may trigger a player move, even after one of the fingers is lifted.
+ gesture={mode:'multi',pair:touches.length===2?touchPair(touches):null};
+}
+function preventGesture(e){if(e.cancelable)e.preventDefault()}
+grid.addEventListener('touchstart',e=>{
+ preventGesture(e);
+ if(e.touches.length>=2){beginMulti(e.touches);return}
+ if(gesture?.mode==='multi'&&e.touches.length>1)return;
+ const t=e.touches[0];
+ if(t)gesture={mode:'single',id:t.identifier,x:t.clientX,y:t.clientY};
+},{passive:false});
+grid.addEventListener('touchmove',e=>{
+ preventGesture(e);
+ if(e.touches.length>=2){
+  if(gesture?.mode!=='multi')beginMulti(e.touches);
+  if(e.touches.length!==2){gesture.pair=null;return}
+  const current=touchPair(e.touches),previous=gesture.pair;
+  if(previous){
+   const next=Math.min(maxZoom,Math.max(minZoom,sheetZoom*current.distance/previous.distance));
+   const ratio=next/sheetZoom;
+   // Zoom around the fingers' midpoint, then translate by the midpoint's
+   // movement. Only the table is scaled; header, tabs and controls stay fixed.
+   const left=(grid.scrollLeft+previous.x)*ratio-current.x;
+   const top=(grid.scrollTop+previous.y)*ratio-current.y;
+   if(Math.abs(next-sheetZoom)>0.0001){
+    sheetZoom=next;sheet.style.zoom=String(sheetZoom);
+   }
+   grid.scrollLeft=left;grid.scrollTop=top;
+  }
+  gesture.pair=current;
+ }else if(gesture?.mode==='multi')gesture.pair=null;
+},{passive:false});
+grid.addEventListener('touchend',e=>{
+ preventGesture(e);
+ if(!gesture)return;
+ if(gesture.mode==='multi'){
+  if(e.touches.length===0)gesture=null;
+  else gesture.pair=e.touches.length===2?touchPair(e.touches):null;
+  return;
+ }
+ if(e.touches.length!==0){beginMulti(e.touches);return}
+ const t=[...e.changedTouches].find(t=>t.identifier===gesture.id);
+ const start=gesture;gesture=null;if(!t)return;
+ swipe(t.clientX-start.x,t.clientY-start.y);
+},{passive:false});
+grid.addEventListener('touchcancel',e=>{preventGesture(e);gesture=e.touches.length?{mode:'multi',pair:null}:null},{passive:false});
+function swipe(dx,dy){
+ if(Math.max(Math.abs(dx),Math.abs(dy))<18)return;
+ move(Math.abs(dx)>Math.abs(dy)?(dx>0?1:-1):(dy>0?20:-20));
+}
+// A stylus still works like a single-finger swipe.
+let pen=null;
+grid.addEventListener('pointerdown',e=>{
+ if(e.pointerType!=='pen')return;
+ pen={id:e.pointerId,x:e.clientX,y:e.clientY};try{grid.setPointerCapture(e.pointerId)}catch{}
+});
+grid.addEventListener('pointerup',e=>{
+ if(pen?.id!==e.pointerId)return;
+ const start=pen;pen=null;swipe(e.clientX-start.x,e.clientY-start.y);
+});
+grid.addEventListener('pointercancel',e=>{if(pen?.id===e.pointerId)pen=null});
+grid.addEventListener('lostpointercapture',e=>{if(pen?.id===e.pointerId)pen=null});
+$('#undo').onclick=undo;$('#reset').onclick=reset;$('#erase').onclick=erase;$('#codes').onclick=codes;
+$('#language').onchange=e=>{lang=e.target.value;try{localStorage.setItem(key+'.language',lang)}catch{}e.target.blur();build(true)};
+document.addEventListener('keydown',e=>{
+ if(modal.open||e.target.matches('input,select,textarea'))return;
+ const d={ArrowLeft:-1,ArrowRight:1,ArrowUp:-20,ArrowDown:20}[e.key];
+ if(d){e.preventDefault();move(d)}
+ else if((e.ctrlKey||e.metaKey)&&e.code==='KeyZ'){e.preventDefault();undo()}
+ else if((e.ctrlKey||e.metaKey)&&e.shiftKey&&e.code==='KeyR'){e.preventDefault();reset()}
+});
+grid.addEventListener('scroll',showNote,{passive:true});
+window.addEventListener('resize',()=>{sizeSheet();if(!modal.open)requestAnimationFrame(revealCell)});
+build();
+
+</script></body></html>
