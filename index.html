@@ -4,7 +4,7 @@
 header,.tools,.formula,nav,footer,.line{display:flex;align-items:center;flex:none;gap:10px}
 header{background:#175c4a;padding:9px 16px;color:white}header strong{font-size:15px;font-weight:600;letter-spacing:.01em}header select{margin-left:auto;font:inherit;font-size:13px;background:#175c4a;color:white;border:1px solid #ffffff65;border-radius:4px;padding:5px 7px}
 button{font:inherit;font-size:13px;background:transparent;color:inherit;border:1px solid transparent;border-radius:4px;cursor:pointer;padding:6px 10px;white-space:nowrap}button:hover:not(:disabled){background:#e3ece8}button:disabled{opacity:.4;cursor:default}button:focus-visible,select:focus-visible{outline:2px solid #6bc5aa}
-.tools{background:white;border-bottom:1px solid #cedad5;gap:3px;padding:4px 10px}.tools button+button{border-left:1px solid #e0e7e4;border-radius:0}#erase{margin-left:auto;color:#60756e}
+.tools{background:white;border-bottom:1px solid #cedad5;gap:3px;padding:4px 10px} .tools button+button,body:not(.ended) .tools #fiction+#erase{border-left:1px solid #e0e7e4;border-radius:0}#erase{margin-left:auto;color:#60756e}
 .formula{padding:5px 12px;color:#53645d;gap:8px}.formula output{border:1px solid #d1dad7;background:#fff;padding:3px 8px;border-radius:2px;font-size:13px}#address{min-width:65px;text-align:center}#value{flex:1}em{font:italic 16px Georgia}
 main{flex:1;overflow:auto;min-height:0;background:white;touch-action:none;overscroll-behavior:contain;-webkit-touch-callout:none;overflow-anchor:none}
 table{table-layout:fixed;border-spacing:0;border-collapse:separate;font-variant-numeric:tabular-nums;width:100%;min-width:740px}
@@ -15,7 +15,7 @@ tr:first-child th{top:0;left:auto;z-index:4;height:24px;border-top:1px solid #d9
 td:first-of-type{text-align:left}tr.strip td{background:#f7faf9}tr.head td{background:#326759;color:white;font-size:12px;font-weight:600;white-space:normal;overflow-wrap:anywhere}tr.title td{height:47px;font-size:18px;font-weight:650;color:#164e40;padding:6px 12px;white-space:normal}
 tr.sub td{color:#49635b;background:#edf4f0;font-size:12px;font-weight:500;text-align:left;white-space:normal}
 td.wrap{white-space:normal;overflow-wrap:anywhere;text-align:left}td.mid{text-align:center}th.on{background:#c9e4d9;color:#0f6249;font-weight:600}
-td.sel{outline:2px solid #098257;outline-offset:-2px;position:relative;background:#e4f4ec!important;z-index:1}td.sel:after{content:'';width:5px;height:5px;background:#098257;position:absolute;right:0;bottom:0}
+td.sel{outline:2px solid #098257;outline-offset:-2px;position:relative;z-index:1}td.sel:after{content:'';width:5px;height:5px;background:#098257;position:absolute;right:0;bottom:0}
 td.memo{position:relative}td.memo:before{content:'';position:absolute;top:0;right:0;border-top:7px solid #c14438;border-left:7px solid transparent}
 #note{position:fixed;z-index:9;max-width:min(305px,92vw);padding:11px 14px;border:1px solid #c6ad63;background:#fff6cc;box-shadow:1px 3px 8px #1d30271a;font-size:13px;line-height:1.6;white-space:pre-line;pointer-events:none;color:#453e28;overflow-wrap:anywhere}
 nav{gap:0;overflow-x:auto;touch-action:pan-x;background:#edf2ef;border-top:1px solid #ccd7d2;scrollbar-width:thin}nav button{border-radius:0;border-right:1px solid #ccd7d2;height:42px;padding:0 17px}nav .active{color:#0a6b4c;background:white;font-weight:600;box-shadow:inset 0 -3px #11815b}
@@ -30,56 +30,87 @@ table{min-width:318px;font-size:12px}col:first-child{width:26px}col:nth-child(2)
 @media(max-width:740px){html[lang=en] .report col:nth-child(n+5):nth-child(-n+7){width:49px}html[lang=en] .report td.mid{font-size:11px;padding:1px}tr.head td{overflow-wrap:anywhere}td.wrap{line-height:1.32}td.memo:before{border-top-width:6px;border-left-width:6px}}
 
 #app{display:flex;flex-direction:column;flex:1;min-height:0;overflow:hidden}
-table{min-width:0;width:auto}
-col:first-child,col:nth-child(2){width:auto}
-td,th{height:32px}
-td.boardcell{text-align:right;padding:4px 6px;font-variant-numeric:tabular-nums;white-space:normal;font-size:13px;overflow-wrap:anywhere}
-td.detail{font-size:13px;text-align:left;line-height:1.3}
-td.labelcell{font-weight:500;border-right:2px solid #c2d0c9}
-tr.head td{border-bottom:2px solid #244e42;text-align:center}
-tr.title td{text-align:left}
-tr.title .bandtext,tr.sub .bandtext{max-width:calc(100vw - 66px)}
-tr.head td{min-height:36px}
-tr.total td{background:#dbe7ed;font-weight:600;border-top:2px solid #6a8798}
-.voucher tr.title td{color:#344d55;border-bottom:2px solid #879aa0}
-.voucher tr.head td{background:#e0e8eb;color:#2c434d;border-bottom:2px solid #879aa0}
-.voucher td.detail{background:#f1f5f6}
-.shipping tr.title td,.shipping tr.sub td{background:#e9edf2;color:#354f68}
-.shipping tr.head td{background:#42617b;border-color:#2c4863}
-.shipping td.labelcell{background:#eef3f8}
-.customs tr.title td{border-bottom:3px double #64716b}
-.customs tr.head td{background:#e5e9e3;color:#354738;border-color:#7d8b78}
-.customs td.detail{background:#f2f5ee}
-.permit tr.title td{color:#664b27;border-bottom:2px solid #ab8a5d}
-.permit tr.head td{background:#e9ddc6;color:#624c2e;border-color:#ab8a5d}
-.permit td.labelcell{background:#faf4e9}
-.reports tr.head td{background:#405d70;border-color:#2e4859}
-.reports td.labelcell{background:#edf2f5}
-.parcels tr.head td{background:#576b65;border-color:#344e44}
-.parcels td.detail{background:#f5f8f6}
-.inspection tr.head td{background:#68695a;border-color:#4b5045}
-.inspection td.labelcell{background:#f3f2e8}
-.observation tr.head td{background:#e4e4e7;color:#383b45;border-color:#8b8d99}
-.observation td.detail{background:#f2f2f5}
-.observation tr.title td{border-bottom:2px solid #777c88;color:#42434b}
-.inventory tr.head td{background:#385464;border-color:#273f51}
-.inventory td.detail{background:#e9f1f5;text-align:right;font-weight:600}
-#status.ritual{font-weight:700;color:#a02228}
 body.ended{background:#0a0809}
-@media(max-width:740px){table{min-width:0}td,th{height:30px}td.boardcell{font-size:12px;padding:2px}td.detail{font-size:11px}tr.head td{font-size:10px}tr.title .bandtext,tr.sub .bandtext{max-width:calc(100vw - 42px)}.report td.mid{font-size:11px;padding:1px}}
- 
-.recordsub{white-space:pre-line;display:block;font-size:10px;color:#64766e;font-weight:400;margin-top:2px;line-height:1.3}
-.parcels td{height:42px}
-.parcels .labelcell{padding-top:5px;padding-bottom:5px}
-.permit td.labelcell{height:41px}
-.observation td.labelcell{height:37px}
-.inventory td.labelcell{height:35px}
-@media(max-width:740px){.inventory td.labelcell{height:54px}.inventory .recordsub{font-size:10px}}
-tr.title .bandtext,tr.sub .bandtext{position:relative;white-space:normal;max-width:calc(100vw - 54px)}
-@media(min-width:741px){tr.title .bandtext,tr.sub .bandtext{max-width:calc(100vw - 72px)}}
+#status.ritual{color:#a02228;font-weight:700}
+table{min-width:0;--ink:#344e47;--pale:#edf3f0}
+table td{font-size:13px;line-height:1.28;padding:4px 6px;height:28px}
+table .wrap{white-space:pre-line;overflow-wrap:anywhere}
+table .num,table .aggregate,table .subtotal td{font-family:Arial,sans-serif;text-align:right;font-variant-numeric:tabular-nums}
+table .aggregate{font-weight:600}
+table .cap td,table .group td,table .band td,table .pairs td:nth-child(even){background:var(--pale);color:var(--ink);font-weight:600;text-align:center}
+table .cap td{font-size:12px;padding:4px 2px;border-bottom:1px solid var(--ink)}
+table .subtotal td{background:var(--pale);border-top:1px solid var(--ink);font-weight:600}
+table .cash td:not(:first-of-type){text-align:right}
+table .meta td{font-size:12px;color:#475853}
+table .voucherTop td:first-of-type,table .handover td:first-of-type,table .worldTitle td,table .permitTop td:first-of-type,table .waybill td:first-of-type,table .clock td:last-of-type,table .route td{font-size:17px;font-weight:700;height:39px;color:var(--ink)}
+.voucher .voucherTop td{border-bottom:3px double #384c45}
+.voucher .group td,.inspection .group td,.reports .group td{background:var(--ink);color:#fff}
+.shipping{--ink:#2c4b66;--pale:#e4ecf4}
+.shipping .route td{background:#284968;color:white}
+.shipping .route td:last-child,.waybill td:last-child,.clock td:last-child,.handover td:last-child{text-align:right}
+.shipping .shipInfo td{height:54px;text-align:center;line-height:1.6;font-weight:600}
+.customs{--ink:#435440;--pale:#eef1e9}
+.customs .title td,.permitTop td:first-of-type{text-align:center;letter-spacing:.08em;border-bottom:3px double var(--ink)}
+.customs .pairs td,.permit .pairs td{border-color:#a5ac9e}
+.cross td{text-align:center}
+.permit{--ink:#725838;--pale:#f5f0e5}
+.permit .permitTop td:last-child{border:2px solid #a25142;color:#a25142;text-align:center;font-weight:bold}
+.permit .group td{border-top:4px solid white}
+.reports{--ink:#314f69;--pale:#e8eff5}
+.reports .title td{color:#213f57}
+.parcels{--ink:#344d58;--pale:#edf2f3}
+.parcels .cap td{background:#344d58;color:white}
+.parcels .detail td{height:44px}
+.parcels .detail td:first-of-type{line-height:1.55}
+.inspection{--ink:#575749;--pale:#f2f1ea}
+.inspection .handover td{border-bottom:2px solid #575749}
+.observation{--ink:#414457;--pale:#eceef3}
+.observation .clock td{background:#404354;color:#fff}
+.observation .cross td{font-family:monospace}
+.inventory{--ink:#243b50;--pale:#e5edf2}
+.inventory .worldTitle td{font-size:19px}
+.inventory .group td{background:var(--ink);color:white}
+.inventory .detail td.wrap:not(:first-of-type){font-family:Arial,sans-serif;text-align:right;padding:2px}
+.report td.mid{padding:1px;font-family:Arial,sans-serif}
+@media(max-width:740px){
+table td,table th{font-size:clamp(10px,2.9vw,13px);height:24px;padding:3px 2px}
+table th{font-size:10px}
+table .num,table .aggregate,table .subtotal td{padding:2px 3px}
+table .cap td{font-size:clamp(9px,2.45vw,12px);padding:4px 1px}
+table .meta td,table .group td,table .pairs td{font-size:10px}
+table .voucherTop td:first-of-type,table .handover td:first-of-type,table .worldTitle td,table .permitTop td:first-of-type,table .waybill td:first-of-type,table .clock td:last-of-type,table .route td{font-size:13px;height:34px}
+.shipping .shipInfo td{height:41px}
+.parcels .detail td{height:36px;font-size:10px}
+.inventory .detail td,.inventory .subtotal td{font-size:clamp(8px,2.25vw,12px);padding:2px 1px}
+.inventory .cap td{font-size:9px}
+table.report td.mid{font-size:10px}
+}
+@media(max-width:740px){
+table tr.subtotal td:not(.wrap){font-size:clamp(8px,2.42vw,12px);padding:2px 0;letter-spacing:-.15px;text-align:center}
+table .aggregate{padding:2px 1px;font-size:10px}
+table .num{padding:2px}
+.reports .num{font-size:clamp(9px,2.6vw,12px);padding:1px}
+}
+table.observation .clock td:last-of-type{color:white}
+table.inventory .detail td.wrap:not(:first-of-type){white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(max-width:370px){table.inventory .detail td.wrap:not(:first-of-type){font-size:8px;letter-spacing:-.35px;padding:0}}
+@media(max-width:740px){
+table.permit tr.detail td.wrap:nth-child(2){font:10px Arial,sans-serif;padding:2px 1px;white-space:nowrap}
+table.permit tr.detail td.wrap:nth-child(3){font-size:10px;padding:2px 1px}
+}
+#fiction[hidden]{display:none}
+body.ended #fiction{flex:1;min-width:0;margin-left:7px;color:#53645d;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
+@media(max-width:740px){
+body.ended .tools{display:grid;grid-template-columns:max-content max-content minmax(0,1fr) max-content;gap:0 3px;align-items:center}
+body.ended #undo{grid-column:1;grid-row:1}
+body.ended #reset{grid-column:2;grid-row:1}
+body.ended #erase{grid-column:4;grid-row:1}
+body.ended #codes{grid-column:1;grid-row:2}
+body.ended #fiction{grid-column:2/5;grid-row:2;margin:0 3px;font-size:10px;padding:3px 0}
+}
 </style></head>
 <body><div id="app"><header><strong id="book"></strong><select id="language" aria-label="Language"><option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option></select></header>
-<div class="tools"><button id="undo"></button><button id="reset"></button><button id="codes"></button><button id="erase"></button></div>
+<div class="tools"><button id="undo"></button><button id="reset"></button><button id="codes"></button><span id="fiction" hidden></span><button id="erase"></button></div>
 <div class="formula"><output id="address"></output><em>ƒx</em><output id="value"></output></div>
 <main><table></table></main><aside id="note" hidden></aside><nav></nav><footer><span id="status" role="status"></span><span id="save"></span></footer>
 </div><dialog id="modal"></dialog>
@@ -119,18 +150,19 @@ let lang=['ko','ja'].includes(preferred)?preferred:'en';
 try{let l=localStorage.getItem(key+'.language');if(['ko','ja','en'].includes(l))lang=l}catch{}
 const t=str=>{let a=str.split('|');return a[{ko:0,en:1,ja:2}[lang]]??a[0]};
 const tabsText=[
-'전표|Voucher|伝票','선적기록|Shipping log|船積記録','통관서류|Customs|通関書類',
-'전표|Voucher|伝票','선적기록|Shipping log|船積記録','통관서류|Customs|通関書類',
-'마약류 통관|Narcotics clearance|麻薬類通関','신고접수현황|Reports received|届出受理状況','택배 접수목록|Parcel register|宅配便受付一覧',
+'매입 현황|Purchases|仕入状況','선적기록|Shipping log|船積記録','통관서류|Customs|通関書類',
+'매입 현황|Purchases|仕入状況','선적기록|Shipping log|船積記録','통관서류|Customs|通関書類',
+'마약류 허가 내역|Narcotics permits|麻薬類許可明細','신고접수현황|Reports received|届出受理状況','택배 접수목록|Parcel register|宅配便受付一覧',
 '물품 검수대장|Inspection log|物品検収台帳','관측기록|Observations|観測記録','실종자 현황|Missing persons|行方不明者状況','국가별 재고|Stock by country|国別在庫'];
-const titles=['매입 전표|Purchase voucher|仕入伝票','수입 화물 선적기록|Inbound shipment log|輸入貨物船積記録','수입 통관 명세서|Import declaration|輸入通関明細書',
-'매입 전표|Purchase voucher|仕入伝票','수입 화물 선적기록|Inbound shipment log|輸入貨物船積記録','수입 통관 명세서|Import declaration|輸入通関明細書',
-'마약류 수입 및 통관 허가서|Narcotics import and customs permit|麻薬類輸入・通関許可書',
+const titles=['매입 현황|Purchase records|仕入状況','수입 화물 선적기록|Inbound shipment log|輸入貨物船積記録','수입 통관 명세서|Import declaration|輸入通関明細書',
+'매입 현황|Purchase records|仕入状況','수입 화물 선적기록|Inbound shipment log|輸入貨物船積記録','수입 통관 명세서|Import declaration|輸入通関明細書',
+'약물 반입 허가 내역|Drug intake permit records|薬物搬入許可明細',
 '20XX년 12월 행방불명자 신고접수현황|Missing person reports · December 20XX|20XX年12月 行方不明者届出受理状況',
 '택배 접수목록|Parcel acceptance register|宅配便受付一覧','물품 검수대장|Goods inspection register|物品検収台帳',
 '현장 관측기록|Site observation log|現地観測記録','실종자 현황|Missing persons report|行方不明者状況報告','국가별 재고 관리대장|Inventory by country|国別在庫管理台帳'];
-const revealed=['조달 전표|Procurement voucher|調達伝票','운반 기록|Transport log|搬送記録','반입 명세서|Intake declaration|搬入明細書','납치 대상 매입 전표|Abductee purchase voucher|拉致対象仕入伝票','피랍자 운반 기록|Captive transport log|被拉致者搬送記録','인체 분할 명세서|Human remains manifest|人体分割明細書','의식용 약물 반입 허가서|Ritual drug intake permit|儀式用薬物搬入許可書','20XX년 12월 회수 대상 신고접수현황|Recovery reports · December 20XX|20XX年12月 回収対象届出受理状況','분할 배송목록|Distribution of remains|分割配送一覧','제물 및 주구 검수대장|Offerings and ritual implements|供物・呪具検収台帳','의식 관측기록|Ritual observation log|儀式観測記録','희생자 현황|Sacrifice report|犠牲者状況報告','국가별 인적 재고 관리대장|Human inventory by country|国別人間在庫管理台帳'];
+const revealed=['조달 현황|Procurement records|調達状況','운반 기록|Transport log|搬送記録',titles[2],'납치 대상 매입 현황|Abductee purchase records|拉致対象仕入状況','피랍자 운반 기록|Captive transport log|被拉致者搬送記録',titles[5],'의식용 약물 반입 허가 내역|Ritual drug intake permit records|儀式用薬物搬入許可明細','20XX년 12월 회수 대상 신고접수현황|Recovery reports · December 20XX|20XX年12月 回収対象届出受理状況','분할 배송목록|Distribution of remains|分割配送一覧','제물 및 주구 검수대장|Offerings and ritual implements|供物・呪具検収台帳','의식 관측기록|Ritual observation log|儀式観測記録','희생자 현황|Sacrifice report|犠牲者状況報告','국가별 인적 재고 관리대장|Human inventory by country|国別人間在庫管理台帳'];
 const ui={
+ fiction:'이 페이지의 내용은 모두 허구이며, 실제 고유명사·단체·사건과는 무관합니다.|All content on this page is fictional and unrelated to any real-world proper names, organizations or events.|このページの内容はすべてフィクションであり、実在の固有名詞・団体・事件とは関係ありません。',
  book:'월간 유통 내역|Monthly Distribution Records|月次取引明細',undo:'↶ 실행 취소|↶ Undo|↶ 元に戻す',reset:'시트 초기화|Reset sheet|シートをリセット',codes:'세이브 코드|Save code|セーブコード',erase:'기억 초기화|Erase memory|記憶を消去',
  ready:'준비|Ready|準備完了',saved:'자동 저장됨|Saved|保存済み',fail:'저장 불가|Save unavailable|保存不可',done:'완료|Complete|完了',next:'완료 · 다음 시트 열림|Complete · Next sheet unlocked|完了・次のシートを解放',
  ritual:'희생 의식 성공|Sacrificial ritual successful|生贄の儀式に成功',
@@ -141,11 +173,11 @@ const ui={
 const tr=k=>t(ui[k]);
 const tips={
 0:'방향키 또는 한 손가락 스와이프로 이동하세요.\n두 손가락으로 시트를 끌거나, 벌리고 오므려 확대·축소할 수 있습니다.|Move with arrow keys or swipe with one finger.\nDrag with two fingers to pan. Pinch to zoom.|矢印キーか指1本のスワイプで移動します。\n指2本でシートをドラッグ、ピンチで拡大・縮小できます。',
-1:'문자나 두 자리 이상의 숫자가 있는 셀은 편집할 수 없습니다. 0은 빈칸입니다.|Text and multi-digit numbers cannot be edited. A 0 is an empty cell.|文字や2桁以上の数値は編集できません。0は空きマスです。',
+22:'문자나 두 자리 이상의 숫자가 있는 셀은 편집할 수 없습니다. 0은 빈칸입니다.|Text and multi-digit numbers cannot be edited. A 0 is an empty cell.|文字や2桁以上の数値は編集できません。0は空きマスです。',
 2:'오른쪽으로 이동해 1을 밀어 보세요. 한 번에 하나씩 밀 수 있습니다.|Move right to push the 1. Push one at a time.|右に移動して1を押してください。一度に押せるのは1つです。',
 4:'1을 한 자리 짝수(2, 4, 6, 8)에 밀어 넣으세요. 합친 숫자를 다시 밀면 1이 분리됩니다.|Push 1 onto 2, 4, 6 or 8. Push the sum again to move the 1 off it.|1を2、4、6、8のいずれかに押し込んでください。合計値を押すと1が分かれます。',
 62:'모든 1을 짝수에 합치면 다음 시트가 열립니다.|Match every 1 with an even number to unlock the next sheet.|すべての1を偶数に重ねると次のシートが開きます。'};
-const revealedTabs=['조달 전표|Procurement|調達伝票','운반 기록|Transport|搬送記録','반입 명세서|Intake|搬入明細','납치 대상 매입|Abductee purchase|拉致対象仕入','피랍자 운반|Captive transport|被拉致者搬送','인체 분할 명세|Human remains|人体分割明細','의식용 약물 반입|Ritual drugs|儀式用薬物','회수 대상 현황|Recovery reports|回収対象状況','분할 배송목록|Remains distribution|分割配送一覧','제물·주구 검수|Offerings inspection|供物・呪具検収','의식 관측기록|Ritual observations|儀式観測記録','희생자 현황|Sacrifice report|犠牲者状況','국가별 인적 재고|Human inventory|国別人間在庫'];
+const revealedTabs=['조달 현황|Procurement|調達状況','운반 기록|Transport|搬送記録',tabsText[2],'납치 대상 매입 현황|Abductee purchases|拉致対象仕入状況','피랍자 운반|Captive transport|被拉致者搬送',tabsText[5],'의식용 약물 허가 내역|Ritual drug permits|儀式用薬物許可明細','회수 대상 현황|Recovery reports|回収対象状況','분할 배송목록|Remains distribution|分割配送一覧','제물·주구 검수|Offerings inspection|供物・呪具検収','의식 관측기록|Ritual observations|儀式観測記録','희생자 현황|Sacrifice report|犠牲者状況','국가별 인적 재고|Human inventory|国別人間在庫'];
 
 const pad=n=>String(n).padStart(2,'0'),date=d=>'20XX.12.'+pad(d);
 const goods=['면직물|Cotton cloth|綿織物','고무 패킹|Rubber seals|ゴムパッキン','유리병|Glass bottles|ガラス瓶','강철 볼트|Steel bolts|鋼製ボルト','목재 상자|Wooden cases|木箱','절연 테이프|Insulating tape|絶縁テープ','여과지|Filter paper|ろ紙','황동관|Brass tubing|真鍮管','완충재|Padding|緩衝材','포장지|Wrapping paper|包装紙','사무용품|Stationery|事務用品','도자기|Ceramics|陶器'];
@@ -154,113 +186,281 @@ const nation=['대한민국|South Korea|韓国','일본|Japan|日本','캐나다
 const counts=[[51720431,19802,30165],[123854702,57412,132081],[41120788,30162,27085],[68304712,54803,51964],[212617901,203182,126402],[83512804,57102,84600],[27102003,24703,15401],[58952127,31026,53601]];
 const artifacts=['은제 용기|Silver vessel|銀製容器','각인 석판|Engraved slab|刻印石板','흑색 직물|Black cloth|黒布','봉인 용기|Sealed vessel|封印容器','산양|Goat|山羊','향로|Censer|香炉','골제 바늘|Bone needle|骨針','제제 N–17|Compound N–17|製剤 N–17'];
 const observations=['관측 인원|Observers|観測員','음성 수|Voices|音声数','그림자 수|Shadows|影の数','광원 수|Light sources|光源数','발자국 수|Footprints|足跡数','반향 횟수|Echoes|反響回数','진동 횟수|Tremors|振動回数','응답 횟수|Responses|応答回数'];
-const terms={
- purchase:'입고일|Received|入庫日', item:'품목|Item|品目', qty:'수량|Qty|数量', weight:'순중량|Net weight|正味重量',
- origin:'선적지|Origin|船積港', to:'목적지|Destination|仕向港', price:'단가|Unit price|単価',
- amount:'금액|Amount|金額', status:'처리 상태|Status|処理状況', date:'발송일|Sent|発送日',
- from:'발송지|From|発送元', permit:'허가량|Permitted|許可量', count:'건수|Cases|件数'
-};
-const split=s=>s.split(';').map(t);
-const num=n=>n.toLocaleString('en-US');
 function doc(i){
  const end=data.ended,word=(a,b)=>t(end?b:a),port=t('해진항|Haejin Port|海津港'),from=t('연화항|Yeonhwa Port|蓮花港');
- const prod=[word('시료|Sample|試料','혈액|Blood|血液'),word('피혁|Leather|皮革','인피|Human skin|人皮'),word('유기성 가공품|Processed organic goods|有機加工品','인체 잔여물|Human remains|人体残留物')];
- const item=word('품목|Item|品目','대상|Subject|対象'), W=maps[i][0].length,H=maps[i].length;
- const title=t((end?revealed:titles)[i]);
- const d={title,meta:'',style:'',label:item,fields:[],extra:[],rows:[],after:[],list:[],labelWidth:114,foot:'',wall:(y,x)=>'—'};
- const goods8=goods.slice(0,8).map(t);
- const makeRows=(names,fn)=>{d.rows=names.map((name,y)=>({name,extra:fn(y)}))};
- const fillWall=(vals)=>{d.wall=(y,x)=>vals[y%vals.length][x%vals[y%vals.length].length]};
+ const products=[word('시료|Sample|試料','혈액|Blood|血液'),word('피혁|Leather|皮革','인피|Human skin|人皮'),word('유기성 가공품|Processed organic goods|有機加工品','인체 잔여물|Human remains|人体残留物')];
+ const item=word('품목|Item|品目','대상|Subject|対象'),qty=t('수량|Quantity|数量'),mass=t('순중량|Net weight|正味重量'),record=t('관리번호|Reference|管理番号');
+ const list=[],after=[], add=(...values)=>list.push(values),details=(...values)=>after.push(values);
+ const H=maps[i].length,W=maps[i][0].length, parts=v=>t(v).split(',');
+ let labels=goods.map(t),fields=[],label=item,section='',meta='',foot='',walls=[];
+ const ref=i<3?'1203':'1211';
+ const offices=parts('중앙,동부,서부,남부,북부,항만,공항,역전|City,East,West,South,North,Port,Air,Rail|中央,東部,西部,南部,北部,港湾,空港,駅前');
+ const dates=(day)=>Array.from({length:W},(_,j)=>'12.'+pad(day+j));
  if(i<6){
-  const type=i%3, batch=i>=3,day=(batch?11:3)+type, names=goods8.slice();
-  d.style=['voucher','shipping','customs'][type];
-  d.meta=date(day)+'　·　'+t(['매입 전표 번호|Purchase voucher no.|仕入伝票番号','선적 기록 번호|Shipment log no.|船積記録番号','수입 신고 번호|Import declaration no.|輸入申告番号'][type])+' '+(batch?'1211':'1203');
-  if(i===3)names[0]=word('고등 영장류|Higher primate|高等霊長類','납치 대상자|Abductee|拉致対象者');
-  if(i===4)names[0]=word('유기성 화물|Organic cargo|有機性貨物','피랍자|Captive|被拉致者');
-  if(i===5)names.splice(0,3,prod[1],prod[2],prod[0]);
+  const type=i%3;
+  const category=i===3?word('고등 영장류|Higher primate|高等霊長類','납치 대상자|Abductee|拉致対象者'):i===4?word('유기성 화물|Organic cargo|有機性貨物','피랍자|Captive|被拉致者'):t(goods[0]);
+  const day=(i<3?3:11)+type;
+  meta=date(day)+'　/　'+t('거래 번호 |Trade no. |取引番号 ')+ref+'　/　'+[t('매입|Purchase|仕入'),t('선적|Shipment|船積'),t('통관 완료|Cleared|通関済')][type];
   if(type===0){
-   d.fields=split('입고|In|入庫;발주|Ordered|発注;검수|Checked|検収;보류|Held|保留;불량|Defect|不良;반품|Returned|返品;정산|Settled|精算');
-   d.extra=split('단위|Unit|単位;단가|Unit price|単価;금액|Amount|金額');
-   const prices=[batch?82000:1200,320,160,240,1700,250,480,960];
-   makeRows(names,y=>[t(y===0&&batch?'건|case|件':'개|pcs|個'),num(prices[y]),num(prices[y]*(y===0&&batch?1:[24,36,48,60,12,20,32,16][y]))]);
-   fillWall([[24,24,24,0,0,0,24],[36,36,36,0,0,0,36],[48,48,48,0,0,0,48],[60,60,60,0,0,0,60],[12,12,12,0,0,0,12],[20,20,20,0,0,0,20],[32,32,32,0,0,0,32]]);
-   const old=d.wall;d.wall=(y,x)=>old(y,x)===0?'—':old(y,x);
-   d.foot=t('단가 및 금액은 현지 통화 기준|Prices and amounts in local currency|単価・金額は現地通貨建て');
+   add(item,qty,t('단가|Unit price|単価'),t('금액|Amount|金額'));
+   add(category,i===3?'01':'24',i===3?'82,000':'1,200',i===3?'82,000':'28,800');
+   add(t(goods[1]),'36','320','11,520');add(t(goods[2]),'48','160','7,680');
+   add(t('합계|Total|合計'),'','',batchAmount());
+   function batchAmount(){return i===3?'101,200':'48,000'}
+   section=t('일별 매입 건수|Purchases by day|日別仕入件数');
+   label=t('거래처|Supplier|仕入先');fields=dates(i===0?1:day-6);
+   labels=parts('동주상사,남천산업,문정유리,상원금속,서호목재,연서물산,연화상회|Dongju Trading,Namcheon Works,Munjeong Glass,Sangwon Metal,Seoho Timber,Yeonseo Trading,Yeonhwa Co.|東州商事,南川産業,文井硝子,上原金属,西湖木材,蓮西物産,蓮花商会');
+   walls=i===0?[12,16]:[18,14,12,22,16,13,20,15,12,11];
   }else if(type===1){
-   d.fields=split('예약|Booked|予約;반입|Received|搬入;검량|Weighed|検量;적재|Loaded|積載;이적|Shifted|移載;봉인|Sealed|封印;하역|Unload|荷卸;잔량|Balance|残数');
-   d.extra=split('선적지|Origin|船積港;목적지|Destination|仕向港;순중량|Net weight|正味重量');
-   makeRows(names,y=>[from,port,[batch?'63.0 kg':'96.0 kg','18.0 kg','12.0 kg','48.0 kg','72.0 kg','24.0 kg','16.0 kg','32.0 kg'][y]]);
-   fillWall([[24,24,24,24,'—',24,'—','—'],[36,36,36,36,'—',36,'—','—'],[48,48,48,48,'—',48,'—','—'],[60,60,60,60,'—',60,'—','—'],[12,12,12,12,'—',12,'—','—'],[20,20,20,20,'—',20,'—','—']]);
-   d.foot=from+' → '+port;
-   if(batch)d.meta+='　·　'+names[0]+' 63.0 kg';
+   add(item,t('선적지|Origin|船積港'),t('목적지|Destination|仕向港'),mass);
+   add(category,from,port,i===4?'63.0 kg':'96.0 kg');add(t(goods[1]),from,port,'18.0 kg');add(t(goods[2]),from,port,'12.0 kg');
+   fields=parts('선수,중앙,선미,좌현,우현,상갑판,하갑판,냉장|Bow,Mid,Aft,Port,Stbd,Upper,Lower,Cold|船首,中央,船尾,左舷,右舷,上甲板,下甲板,冷蔵');
+   section=t('적재 위치별 포장 수|Packages by loading position|積付場所別の梱包数');
+   labels=parts('목상자,종이 상자,금속 통,팔레트,포대,밀폐 용기|Crates,Cartons,Drums,Pallets,Sacks,Sealed containers|木箱,段ボール,金属缶,パレット,袋,密閉容器');
+   label=t('포장 형태|Packing|荷姿');walls=i===1?[12,'—',18,24,'—',16,14,10,'—','—']:[12,'—','—',16,18,14,12,24,'—',16,'—'];
   }else{
-   d.fields=split('서류|Forms|書類;신고|Filed|申告;심사|Review|審査;검사|Check|検査;보류|Hold|保留;수리|Accepted|受理;반출|Released|搬出;정정|Amended|訂正');
-   d.extra=split('신고 중량·용량|Declared quantity|申告重量・容量;도착지|Arrival|到着地;처리 상태|Status|処理状況');
-   makeRows(names,y=>[(batch?['3.5 kg','54.8 kg','4.5 L','48.0 kg','72.0 kg','24.0 kg','16.0 kg','32.0 kg']:['96.0 kg','18.0 kg','12.0 kg','48.0 kg','72.0 kg','24.0 kg','16.0 kg','32.0 kg'])[y],port,t('수리|Accepted|受理')]);
-   fillWall([[12,12,12,'—','—',12,12,'—'],[18,18,18,18,'—',18,18,'—'],[24,24,24,24,'—',24,24,'—'],[32,32,32,32,'—',32,32,'—'],[16,16,16,16,'—',16,16,'—'],[20,20,20,20,'—',20,20,'—'],[10,10,10,10,'—',10,10,'—']]);
-   d.labelWidth=132;
-   if(batch)d.meta+= '　·　'+[prod[1]+' 3.5 kg',prod[2]+' 54.8 kg',prod[0]+' 4.5 L'].join(' / ');
+   add(item,qty,t('도착지|Arrival|到着地'),t('처리 상태|Status|処理状況'));
+   const batch=i===5?[[products[1],'3.5 kg'],[products[2],'54.8 kg'],[products[0],'4.5 L']]:goods.slice(0,3).map((g,j)=>[t(g),['96.0 kg','18.0 kg','12.0 kg'][j]]);
+   for(const [name,v] of batch)add(name,v,port,t('수리|Accepted|受理'));
+   fields=Array.from({length:W},(_,j)=>j<W-day?'11.'+(31-W+day+j):'12.'+pad(j+day-W+1));
+   label=t('신고 구분|Entry type|申告区分');section=t('수입 신고 일계 · 건|Daily import declarations|輸入申告日計・件');
+   labels=parts('섬유,기계 부품,유리 제품,화학 제품,가죽 제품,동물성 원료,기타|Textiles,Parts,Glassware,Chemicals,Leather,Animal products,Other|繊維,機械部品,ガラス製品,化学品,皮革製品,動物性原料,その他');
+   walls=i===2?[19,12,27,14,11,18,20]:[16,23,12,'—',14,21,15];
   }
  }else if(i===6){
-  d.style='permit';d.meta=date(14)+'　·　'+t('허가번호|Permit no.|許可番号')+' N–17–042　·　'+port;
-  d.label=t('신고 물질|Declared material|申告物質');d.labelWidth=138;
-  d.fields=split('신고|Filed|申告;검사|Check|検査;시료|Sample|試料;확인|Review|確認;보류|Hold|保留;허가|Permit|許可;봉인|Seal|封印;보관|Store|保管');
-  d.extra=split('유효 성분|Active compound|有効成分;약리작용|Effects|薬理作用;허가량|Permitted|許可量;용도|Use|用途');
-  makeRows(split('은맥초|Silvervein herb|銀脈草;은맥초 정제물|Silvervein extract|銀脈草精製物;제제 N–17|Compound N–17|製剤 N–17;성분 시료|Compound sample|成分試料;대조 시료|Control sample|対照試料;검사 잔여분|Test remainder|検査残分'),y=>[
-   y===4?'—':t('네루바신|Neruvacine|ネルバシン'),y<3?t('환각 · 진통|Hallucination · analgesia|幻覚・鎮痛'):'—',
-   ['18.0 g','12.0 g','24.0 g','0.5 g','0.5 g','0.2 g'][y],word('연구용|Research|研究用','의식용|Ritual use|儀式用')]);
-  fillWall([[12,'—',12,12,'—',12,12,12],[12,12,12,12,'—',12,'—','—'],['—',12,12,12,12,12,12,12],[12,12,12,12,'—',12,12,'—'],[12,12,12,12,'—',12,12,12],[12,12,12,12,'—',12,12,12]]);
-  d.meta+='　·　'+t('은맥초 / 네루바신 · 환각 및 진통 작용|Silvervein / Neruvacine · Hallucination and analgesia|銀脈草／ネルバシン・幻覚・鎮痛作用');
-  d.foot=t('수입 심사 결과: 허가|Import review: approved|輸入審査結果：許可');
+  meta=date(14)+'　/　N–17–042　/　'+port;
+  add(t('원료 식물|Source plant|原料植物'),t('유효 성분|Active compound|有効成分'),t('약리작용|Effects|薬理作用'),t('허가량|Permitted|許可量'));
+  add(t('은맥초|Silvervein herb|銀脈草'),t('네루바신|Neruvacine|ネルバシン'),t('환각 · 진통|Hallucination · analgesia|幻覚・鎮痛'),'18.0 g');
+  add(t('제제명|Preparation|製剤名'),t('함량|Strength|含量'),t('용도|Use|用途'),t('판정|Decision|判定'));
+  add('N–17','4.2%',word('연구용|Research|研究用','의식용|Ritual use|儀式用'),t('허가|Approved|許可'));
+  label=t('보관처|Storage|保管先');labels=parts('보세 창고,분석실,검역소,의무실,연구동,반송 창고|Bonded store,Lab,Quarantine,Clinic,Research,Returns|保税倉庫,分析室,検疫所,医務室,研究棟,返送倉庫');
+  fields=parts('원물,분말,정제,용액,시료,잔량,폐기,반송|Raw,Powder,Tabs,Liquid,Test,Left,Waste,Back|原料,粉末,錠剤,溶液,試料,残量,廃棄,返送');
+  section=t('제제 관리대장 · 용기 수|Controlled preparations · Containers|製剤管理簿・容器数');walls=['—',12,'—','—',16,'—','—',14,'—','—'];
  }else if(i===7){
-  d.style='reports';d.meta=t('접수일 기준 · 단위: 건|By filing date · Cases|受理日基準・単位：件');d.label=t('기간|Period|期間');d.labelWidth=104;
-  d.fields=split('중앙|Central|中央;동부|East|東部;서부|West|西部;남부|South|南部;북부|North|北部;해안|Coastal|沿岸;외곽|Outer|郊外;기타|Other|その他');
-  d.extra=split('접수|Filed|受理;종결|Closed|解決;'+(end?'회수|Recovered|回収':'미해결|Open|未解決'));
-  const periods=['12.01–05','12.06–10','12.11–15','12.16–20','12.21–25','12.26–30','12.31'];
-  const totals=[58,62,70,76,61,60,11],opens=[1,1,2,2,1,1,0];
-  makeRows(periods,y=>[pad(totals[y]),pad(totals[y]-opens[y]),pad(opens[y])]);
-  fillWall([[18,14,13,12,10,11,12,10],[11,12,16,14,11,10,10,12],[12,14,11,10,12,13,11,10],[13,12,10,15,12,11,10,10],[11,14,12,10,12,11,10,10],[10,12,10,11,12,14,10,11],[10,11,12,10,11,12,10,10]]);
-  d.summary=[t('합계|Total|合計'),'398','390','08'];
-  d.meta+='　·　'+word('접수 398 / 종결 390 / 미해결 8|Filed 398 / Closed 390 / Open 8|受理398／解決390／未解決8','접수 398 / 종결 390 / 회수 8|Filed 398 / Closed 390 / Recovered 8|受理398／解決390／回収8');
+  meta=t('접수일 기준 · 단위: 건|By filing date · Cases|受理日基準・単位：件');
+  add(t('기간|Period|期間'),t('접수|Filed|受理'),t('종결|Closed|解決'),word('미해결|Open|未解決','회수|Recovered|回収'));
+  for(const p of ['12.01–10','12.11–20','12.21–31',t('합계|Total|合計')])add(p,'','','');
+  section=t('신고 접수처별 내역 · 건|Reports by filing office|窓口別の受理件数');label=t('접수일|Filed|受理日');
+  labels=['12.01–05','12.06–10','12.11–15','12.16–20','12.21–25','12.26–30','12.31'];fields=offices;
+  walls=[55,56,41,31,29,21,24,18,16,17,18,23,25];
  }else if(i===8){
-  d.style='parcels';d.meta='20XX.12　·　'+t('국내 배송|Domestic delivery|国内配送');
-  d.label=t('품목 및 발송일|Item / sent|品目・発送日');d.labelWidth=132;d.fields=split('접수|Filed|受付;분류|Sorted|仕分;집하|Collected|集荷;이송|Transit|輸送;배달|Delivery|配達;완료|Done|完了');
-  d.extra=split('중량·용량|Quantity|重量・容量;발송지|From|発送元;목적지|To|宛先');
+  meta='20XX.12　/　'+t('국내 배송|Domestic delivery|国内配送');
+  section=t('배송 지연 사유별 집계 · 건|Delivery delays by cause|遅延理由別集計・件');label=t('담당 지점|Office|担当店');
+  labels=[port,...destinations.map(t)];fields=parts('주소,부재,파손,반송,분실,기타|Addr,Away,Dmg,Back,Lost,Other|住所,不在,破損,返送,紛失,他');walls=['—','—',12,'—',16];
+  const head=[t('발송일|Sent|発送日'),item,t('중량·용량|Qty|重量・容量'),t('발송지|From|発送元'),t('목적지|To|宛先')];
+  add(...head);details(...head);
   const output=[];let serial=0;
-  for(let off=0;off<5;off++)for(let n=0;n<10;n++){
-   const special=off%2===0&&n%2===1,kind=off/2,id=serial++;
-   output.push([date(data.day+off),special?prod[kind]:t(goods[(id+4)%goods.length]),special?['0.9 L','0.7 kg','10.96 kg'][kind]:(12+id)+' kg',special?port:t(['동주|Dongju|東州','남천|Namcheon|南川','문정|Munjeong|文井'][id%3]),special?t(destinations[n>>1]):t(['상원|Sangwon|上原','북항|North Port|北港','서호|Seoho|西湖'][id%3])]);
+  for(let d=0;d<5;d++){
+   for(let n=0;n<10;n++){
+    const special=d%2===0&&n%2===1,kind=d/2,j=(n>>1),id=serial++;
+    output.push([date(data.day+d),special?products[kind]:t(goods[(id+4)%goods.length]),special?['0.9 L','0.7 kg','10.96 kg'][kind]:(12+id)+' kg',special?port:t(['동주|Dongju|東州','남천|Namcheon|南川','문정|Munjeong|文井'][id%3]),special?t(destinations[j]):t(['상원|Sangwon|上原','북항|North Port|北港','서호|Seoho|西湖'][id%3])]);
+   }
   }
-  d.rows=output.map((r,y)=>({name:r[1],sub:r[0]+' · '+r[2]+'\n'+r[3]+' → '+r[4],extra:r.slice(2),static:y>=H}));
-  d.list=[[],...output.slice(0,3)];d.after=[[],...output.slice(3)]; // legacy regression-test access
-  d.wall=()=>t('완료|Done|済');d.staticValues=()=>Array(W).fill(t('완료|Done|済'));d.labelWidth=132;
+  list.push(...output.slice(0,4));after.push(...output.slice(4));
  }else if(i===9){
-  d.style='inspection';d.meta='20XX.12.31　·　'+t('중앙 집결지|Central receiving site|中央集積所');
-  d.fields=split('입고|In|入庫;검수|Check|検収;불량|Fault|不良;보류|Hold|保留;반품|Back|返品;봉인|Seal|封印;인계|Out|引渡');
-  d.extra=split('인계처|Transfer point|引渡元;검수 기준|Check|検収基準;판정|Result|判定');
-  d.labelWidth=134;
-  makeRows(artifacts.map(t),y=>[t(destinations[y%5]),split('외관|Surface|外観;문양 대조|Markings|紋様照合;재질|Material|材質;봉인 상태|Seal|封印状態;생존 여부|Vital signs|生存確認;외관|Surface|外観;재질|Material|材質;성분|Compound|成分')[y],split('적합|Fit|適合;일치|Match|一致;적합|Fit|適合;유지|Intact|保持;생존|Alive|生存;적합|Fit|適合;적합|Fit|適合;일치|Match|一致')[y]]);
-  d.wall=(y,x)=>x===2||x===3||x===4?'—':t(y===4?'생존|Alive|生存':'확인|OK|確認');
+  meta='20XX.12.31　/　'+t('중앙 집결지|Central receiving site|中央集積所');
+  add(t('인계처|Transfer points|引渡元'),destinations.map(t).join(' · '));
+  add(item,t('검수 기준|Check|検収基準'),t('판정|Result|判定'));
+  add(t(artifacts[0]),t('내부 잔류물|Residue|内容残留物'),t('없음|None|なし'));
+  add(t(artifacts[4]),t('생존 여부|Vital signs|生存確認'),t('생존|Alive|生存'));
+  add(t(artifacts[1]),t('문양 대조|Markings|紋様照合'),t('일치|Match|一致'));
+  add(t(artifacts[3]),t('봉인 상태|Seal|封印状態'),t('이상 없음|Intact|異常なし'));
+  labels=artifacts.map(t);fields=parts('동문,서문,남문,북문,내실,외곽,중앙|East,West,South,North,Inner,Outer,Core|東門,西門,南門,北門,内室,外周,中央');
+  section=word('배치 장소별 검수 수량|Units by location|配置場所別検収数','제단별 봉헌 수량|Offerings by altar|祭壇別奉納数');
+  walls=['—','—','—',12,'—','—','—','—',16,24,'—'];
  }else if(i===10){
-  d.style='observation';d.meta='20XX.12.31　·　'+t('현장 관측|Site observation|現地観測');d.label=t('관측 항목|Reading|観測項目');d.labelWidth=125;
-  d.fields=['23:30','23:35','23:40','23:45','23:50','23:55'];
-  d.extra=split('기록 사항|Remarks|記録事項');
-  makeRows(observations.map(t),y=>[split('점차 감소|Decreasing|次第に減少;발화자 불명|Source unknown|発声者不明;인원수와 불일치|Does not match headcount|人数と不一致;변동 없음|No change|変動なし;방향 확인 불가|Direction unknown|方向不明;지연 발생|Delayed|遅延あり;간헐적|Intermittent|断続的;기록 종료|Log ended|記録終了')[y]]);
-  d.wall=()=>t('미기록|N/A|未記録');
-  d.foot=t('기록 종료 시각 23:55|End of log 23:55|記録終了時刻 23:55');
+  meta='20XX.12.31　/　23:30 – 23:55';
+  add(t('시각|Time|時刻'),t('관측 인원|Observers|観測員'),t('음성 수|Voices|音声数'),t('그림자 수|Shadows|影の数'));
+  add('23:40','03','00','03');add('23:45','03','01','03');add('23:50','02','02','03');add('23:55','01','03','03');
+  section=t('23:30 · 지점별 초기 관측값|Initial readings by station · 23:30|23:30・地点別初期観測値');label=t('관측 항목|Reading|観測項目');labels=observations.map(t);fields=parts('동문,서문,남문,북문,내실,외곽|East,West,South,North,Inner,Outer|東門,西門,南門,北門,内室,外周');walls=['—','—','—',t('불명|N/A|不明'),16,12,18,'—','—'];
  }else if(i===11){
-  d.style='report';d.meta='20XX.01.01　·　'+t('전월 이월 보고|Previous month carryover|前月繰越報告');
-  d.label=word('실종자 수|Missing persons|行方不明者数','희생자 수|Sacrifices|犠牲者数');
+  meta='20XX.01.01　/　'+t('전월 이월 보고|Previous month carryover|前月繰越報告');
+  label=word('실종자 수|Missing persons|行方不明者数','희생자 수|Sacrifices|犠牲者数');
  }else{
-  d.style='inventory';d.meta='20XX.01.01　·　'+t('월초 잔량 기준|Opening balance|月初残高基準');d.label=t('국가명|Country|国名');d.labelWidth=115;
-  d.fields=split('배정|Assign|割当;보류|Hold|保留;검수|Check|検収;전입|In|転入;전출|Out|転出;조정|Adjust|調整;확정|Final|確定');
-  d.extra=split('재고량|Stock|在庫量;수입|Imports|輸入;손실|Losses|損失');
-  d.meta+='　·　'+t('재고량 · 수입 · 손실|Stock · Imports · Losses|在庫量・輸入・損失');
-  makeRows(nation.map(t),y=>counts[y].map(num));
-  fillWall([[12,16,24,32,24,12,18],[24,12,18,36,24,18,36],[12,24,36,18,24,36,12],[18,24,12,36,18,24,12],[36,18,24,12,36,18,24],[24,18,24,36,18,12,24],[18,12,36,24,36,12,18],[24,36,12,24,18,24,36]]);
-  d.foot=t('단위: 명|Unit: people|単位：人');
+  meta='20XX.01.01　/　'+t('월초 잔량 기준|Opening balance|月初残高基準');
+  add(t('국가명|Country|国名'),word('재고량|Stock|在庫量','인구|Population|人口'),word('수입|Imports|輸入','출생|Births|出生'),word('손실|Losses|損失','사망|Deaths|死亡'));
+  nation.forEach((x,j)=>add(t(x),...counts[j].map(n=>n.toLocaleString('en-US'))));
+  label=t('국가명|Country|国名');labels=nation.map(t);fields=parts('농업,제조,운송,보건,교육,군사,기타|Farm,Mfg,Transit,Care,Ed,Army,Other|農業,製造,運輸,医療,教育,軍事,他');
+  section=word('부문별 추가 배정량|Additional allocations by sector|部門別追加割当量','부문별 인원 차출|People requisitioned by sector|部門別徴用人数');walls=[34,12,28,17,14,25,32,16,21,12];
  }
- d.fields=d.fields.slice(0,W);if(i!==8)d.rows=d.rows.slice(0,H);return d;
+ return {title:t((end?revealed:titles)[i]),meta,section,list,after,fields:fields.slice(0,W),label,labels:labels.slice(0,H),walls}
+}
+
+let widths=[],summaries=[],officeRows=[],recalc=[],matrix=[];
+function sizeSheet(){
+ const gutter=grid.clientWidth<741?24:40,available=Math.min(1320,grid.clientWidth)-gutter;
+ const factor=available/widths.reduce((a,b)=>a+b);
+ const w=widths.map(x=>x*factor);
+ sheet.querySelectorAll('col').forEach((c,j)=>c.style.width=(j?w[j-1]:gutter)+'px');
+ sheet.style.width=(available+gutter)+'px'
+}
+function reportTotals(){
+ const n=[0,0,0];
+ officeRows.forEach((r,j)=>n[Math.min(2,j>>1)]+=sum(r));
+ n.push(n.reduce((a,b)=>a+b));
+ summaries.forEach((r,j)=>{const open=[2,4,2,8][j];[n[j],n[j]-open,open].forEach((v,k)=>r.cells[k+2].textContent=pad(v))})
+}
+const sum=c=>c.reduce((a,b)=>a+Number(b.textContent),0);
+const words=x=>t(x).split(',');
+const money=n=>Number(n).toLocaleString('en-US');
+function build(keep=false){
+ const i=data.i,d=doc(i),type=i<6?i%3:i;
+ const oldX=grid.scrollLeft,oldY=grid.scrollTop;
+ s=data.levels[i];board=boards[i];cells={};gesture=null;hoverMemo=null;summaries=[];officeRows=[];recalc=[];matrix=[];
+ document.body.classList.toggle('ended',data.ended);
+ $('#fiction').hidden=!data.ended;$('#fiction').textContent=data.ended?tr('fiction'):'';
+ document.documentElement.lang=lang;document.title=$('#book').textContent=tr('book');$('#language').value=lang;
+ for(const k of ['undo','reset','codes','erase'])$('#'+k).textContent=tr(k);
+ let seed=48911+i*7927;
+ const rand=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return Math.floor(seed*n/4294967296)};
+ const fill=n=>Array(n).fill(1);
+ widths=({0:[3.4,...fill(10),1.65],1:[2,2.8,...fill(10)],2:[3.3,...fill(11)],6:[1.4,2.2,...fill(10)],7:[3,...fill(10),1.6],8:[4.5,3.2,...fill(8)],9:[3.8,...fill(9),1.65],10:[2.2,2.7,...fill(8)],11:[1.3,1.2,1.1,1,1.5,1.5,.8,.8,.8],12:[3,3.5,2.5,2.5,...fill(9)]})[type];
+ const N=widths.length;
+ sheet.innerHTML='<colgroup>'+'<col>'.repeat(N+1)+'</colgroup><tbody></tbody>';
+ sheet.className=['voucher','shipping','customs','','','','permit','reports','parcels','inspection','observation','report','inventory'][type];
+ sizeSheet();
+ const head=row();for(let j=1;j<=N;j++)head.append(element('th',colName(j)));
+ const line=(cls,vs,spans=[])=>{const r=row(cls);vs.forEach((v,k)=>td(r,v,spans[k]||1,'wrap'));return r};
+ const band=(v,cls='band')=>line(cls,[v],[N]);
+ const title=()=>band(d.title,'title');
+ const header=(vs,ss)=>line('cap',vs,ss);
+ const total=t('합계|Total|合計');
+ const names=words('동주상사,남천산업,문정유리,상원금속,서호목재,해진물산,연화상회,해송산업,서림무역,청원화학,운산상사,백령상회,대흥물산,삼원무역,청해운송,동진기계,한림제지,새벽유통,진성포장,수안상사|Dongju Trading,Namcheon Works,Munjeong Glass,Sangwon Metal,Seoho Timber,Haejin Trading,Yeonhwa Co.,Haesong Works,Seorim Trade,Cheongwon Chem.,Unsan Co.,Baengnyeong Co.,Daeheung Co.,Samwon Trade,Cheonghae Lines,Dongjin Tools,Hanlim Paper,Dawn Supply,Jinseong Pack,Suan Trade|東州商事,南川産業,文井硝子,上原金属,西湖木材,海津物産,蓮花商会,海松産業,西林貿易,清原化学,雲山商事,白嶺商会,大興物産,三元貿易,青海運輸,東進機械,翰林製紙,暁流通,真成包装,水安商事');
+ const detail=(prefix,n,withTotal=false,vals=null)=>{
+  const r=line('detail',prefix),c=[];
+  for(let j=0;j<n;j++)c.push(td(r,vals?vals[j]:10+rand([65,38,85,0,0,0,26,44,79,33,45,0,88][type]),1,'num'));
+  if(withTotal){const a=td(r,'',1,'aggregate');recalc.push(()=>a.textContent=sum(c))}
+  matrix.push(c);return c
+ };
+ const totals=(rows,n,lead=1,last=false)=>{
+  const r=row('subtotal');td(r,i===7?t('12월 합계|Dec total|12月計'):total,lead,'wrap');
+  for(let j=0;j<n;j++){const a=td(r);recalc.push(()=>a.textContent=pad(sum(rows.map(c=>c[j]))))}
+  if(last){const a=td(r);recalc.push(()=>a.textContent=sum(rows.flat()))}
+ };
+ let top=0,left=1;
+ if(type===0){
+  names[5]=t('연서물산|Yeonseo Trading|蓮西物産');
+  line('voucherTop',[d.title,t('매입처|Vendor|仕入先'),names[0]],[4,3,5]);
+  band(d.meta,'meta');
+  d.list.forEach((v,k)=>line(!k?'cap':k===4?'subtotal':'cash',v,[3,2,3,4]));
+  const days=Array.from({length:10},(_,k)=>pad(k+1+(i?3:0)));
+  line('group',[t('매입 대조|Reconciliation|仕入照合'),t('20XX년 12월 · 거래처별 매입 건수|December 20XX · Entries by supplier|20XX年12月・仕入先別件数')],[1,11]);
+  header([d.label,...days,total]);top=2;
+  names.forEach(n=>detail([n],10,true));totals(matrix,10,1,true);
+  band(t('품목별 매입 집계|Purchases by item|品目別仕入集計'));
+  header([t('품목|Item|品目'),...days,total]);
+  goods.forEach(n=>detail([t(n)],10,true));
+ }else if(type===1){
+  line('route',[d.list[1][1]+'  →  '+d.list[1][2],d.title],[7,5]);
+  line('meta',[d.meta,t('본선|Vessel|本船')+'  '+t('해송호|Haesong|海松丸')],[8,4]);
+  line('shipInfo',d.list.slice(1).map(a=>a[0]+'\n'+a[3]),[4,4,4]);
+  line('group',[t('선적 명세|Manifest|積荷明細'),t('일반 선창 · 상자 수|Dry holds · Cases|普通船倉・箱数'),t('갑판 · 상자 수|Deck · Cases|甲板・箱数')],[2,6,4]);
+  header(words('선적일,포장,선수,중앙,선미,좌현,우현,냉장,전방,후방,상층,하층|Date,Pack,Bow,Mid,Aft,Port,Stbd,Cold,Fwd,Rear,Up,Low|船積日,荷姿,船首,中央,船尾,左舷,右舷,冷蔵,前方,後方,上段,下段'));
+  top=4;
+  const sailingDays=[1,1,2,4,4,4,5,7,7,9,10,10,10,12,12,13,15,15,15,16,18,18,19,19,21,23,23,23,24,24,27,27,27,30,30,30];
+  for(let j=0;j<36;j++){
+   detail(['12.'+pad(sailingDays[j]),d.labels[(j+2)%6]],10)
+  }
+ }else if(type===2){
+  title();
+  const labels=words('신고일,반입항,신고인,거래 번호|Filed,Port,Importer,Trade no.|申告日,到着港,申告者,取引番号');
+  line('pairs',[labels[0],date(i===2?5:13),labels[1],d.list[1][2]],[1,4,3,4]);
+  line('pairs',[labels[2],names[5],labels[3],i===2?'1203':'1211'],[1,4,3,4]);
+  line('cap',[t('신고 품목|Declared goods|申告品目'),...d.list.slice(1).map(a=>a[0])],[1,4,4,3]);
+  line('cross',[t('중량·용량|Net quantity|重量・容量'),...d.list.slice(1).map(a=>a[1])],[1,4,4,3]);
+  band(t('통관 수리 내역  /  20XX년 12월 · 일별 건수|Accepted declarations  /  December 20XX · Daily counts|輸入許可明細  /  20XX年12月・日別件数'),'meta');
+  const classes=words('면직물,합성 섬유,산업 기계,유리 제품,화학 제품,피혁,동물성 원료,가공 식품,시료,고무 제품,정밀 부품,금속,목재,펄프,도자기,포장재,공구,기타|Cotton,Synthetics,Machinery,Glass,Chemicals,Leather,Animal products,Food,Specimens,Rubber,Components,Metals,Timber,Pulp,Ceramics,Packing,Tools,Other|綿織物,合成繊維,産業機械,ガラス,化学製品,皮革,動物性原料,加工食品,試料,ゴム製品,精密部品,金属,木材,パルプ,陶磁器,包装材,工具,その他');
+  top=3;left=2;
+  for(let z=0;z<2;z++){
+   header([d.label,...Array.from({length:11},(_,j)=>pad(j+1+z*11))]);
+   classes.forEach(k=>detail([k],11));totals(matrix.slice(-18),11)
+  }
+ }else if(type===6){
+  line('permitTop',[d.title,t('대장|Register|台帳')],[10,2]);
+  band(t('허가 상세|Permit details|許可明細')+'　/　'+d.meta,'meta');
+  for(let j=0;j<4;j++){
+   const k=(j>>1)*2,a=(j%2)*2;
+   line('pairs',[d.list[k][a],d.list[k+1][a],d.list[k][a+1],d.list[k+1][a+1]],[2,4,3,3])
+  }
+  line('group',[t('반입 허가 내역|Intake permits|搬入許可明細'),t('보관 용기 수|Containers held|保管容器数'),t('처분 내역|Disposals|処分明細')],[2,7,3]);
+  header([t('반입일|Date|搬入日'),t('약물명|Drug|薬物名'),...words('원물,분말,정제,용액,시료,추출,기타,반송,폐기,이관|Raw,Pow,Tab,Sol,Test,Ext,Etc,Ret,Disp,Out|原料,粉末,錠剤,溶液,試料,抽出,他,返送,廃棄,移管')]);
+  const drugNames=words('N–17,네루바신,아르베놀,세르미안,벨루틴,오르페날,라베시움,이르베딘,칼루세트,노바엘린,테르비온,메루시안,에르노신,델바린,실루베트,오르비센,페르나엘,베루시드,알세논,나르벨린,에르비탄,코르네실,레바시움,이셀론|N–17,Neruvacine,Arvenol,Sermian,Velutin,Orphenal,Lavesium,Irvedin,Caluset,Novaelin,Tervion,Merusian,Ernosin,Delvarin,Siluvet,Orvisen,Fernael,Verucid,Alcenon,Narvelin,Ervitan,Cornesil,Levasium,Icelon|N–17,ネルバシン,アルベノール,セルミアン,ベルチン,オルフェナル,ラベシウム,イルベジン,カルセト,ノバエリン,テルビオン,メルシアン,エルノシン,デルバリン,シルベト,オルビセン,フェルナエル,ベルシド,アルセノン,ナルベリン,エルビタン,コルネシル,レバシウム,イセロン');
+  top=3;
+  for(let j=0;j<36;j++){detail(['12.'+pad(14+Math.floor(j/6)),drugNames[j%drugNames.length]],10);if(j%12===11)totals(matrix.slice(-12),10,2)}
+ }else if(type===7){
+  title();line('group',[d.meta,t('월계|Monthly total|月計')],[8,4]);
+  d.list.forEach((v,j)=>{const r=line(!j?'cap':j===4?'subtotal':'cash',v,[3,3,3,3]);if(j)summaries.push(r)});
+  const hdr=[d.label,...d.fields,...words('학교,기타|Sch,Etc|学校,他'),total];
+  header(hdr);
+  top=2;
+  for(const p of ['11.21–25','11.26–30'])detail([p],10,true);
+  const base=[28,31,17,19,16,18,21,10,10,10,10,10,10];
+  let w=0;
+  d.labels.forEach((p,y)=>{
+   const v=[y<4?11:10,...Array.from(maps[i][y],c=>c==='#'?base[w++]:10),y<4?15:10];
+   officeRows.push(detail([p],10,true,v))
+  });
+  totals(officeRows,10,1,true);
+  band(t('20XX년 접수 경로별 월간 비교 · 건|20XX · Monthly comparison by reporting channel|20XX年・受付経路別月間比較'),'band');
+  header([t('월|Month|月'),...hdr.slice(1)]);
+  for(let j=1;j<12;j++)detail(['20XX.'+pad(j)],10,true);
+  const december=detail(['20XX.12'],10,true);
+  recalc.unshift(()=>december.forEach((c,j)=>c.textContent=pad(sum(officeRows.map(r=>r[j])))));
+  band(t('전월 접수처별 처리 일수 · 평균|Previous month · Mean processing days|前月・平均処理日数'));
+  header(hdr.slice(0,-1).concat(t('평균|Avg|平均')));
+  for(let j=0;j<15;j++){const c=detail(['11.'+pad(j*2+1)],10);td(c[0].parentElement,Math.round(sum(c)/10))}
+ }else if(type===8){
+  line('waybill',[d.title,d.meta],[5,5]);
+  line('group',[t('발송일 · 품목 · 중량|Sent · Item · Weight|発送日・品目・重量'),t('발송지 → 목적지|From → To|発送元 → 宛先'),t('운임 산정 내역 · 포인트|Freight charges · Points|運賃内訳・ポイント')],[1,1,8]);
+  header([t('접수 내역|Parcel|受付明細'),t('배송 구간|Route|配送区間'),...words('기본,포장,집하,이송,보관,하역,배달,보험|Base,Box,Pick,Ship,Hold,Lift,Drop,Ins|基本,包装,集荷,輸送,保管,荷役,配達,保険')]);
+  top=3;
+  const all=d.list.slice(1).concat(d.after.slice(1));
+  all.forEach(([dt,name,q,a,b])=>detail([name+'\n'+dt.slice(5)+'  '+q,a+' → '+b],8));
+  totals(matrix,8,2);
+ }else if(type===9){
+  line('handover',[d.title,d.meta],[5,6]);line('meta',d.list[0],[1,10]);
+  line('pairs',[d.list[3][0],d.list[3][2],d.list[4][0],d.list[4][2]],[1,3,4,3]);
+  line('group',[d.label,d.section,t('계|Sum|計')],[1,9,1]);
+  header([t('검수 품목|Item|検収品'),t('창고|Store|倉庫'),...d.fields,t('별관|Annex|別館'),total]);
+  const stock=words('운송 상자,황동 고리,등잔,향유,가림막,흰 장갑,밧줄,암막,목재 받침,황동 거울,유리관,받침대,촛대,봉랍,적색 끈,무명실,안내판,식수,운반대,붕대,면포,청동판,흑연,후드,장갑,빈 병,포장지,방수포|Cases,Brass rings,Lamps,Oil,Screens,White gloves,Rope,Shade,Wood blocks,Mirrors,Glass tubes,Stands,Candlesticks,Wax,Red cord,Thread,Signs,Water,Carriers,Bandages,Cloth,Bronze plates,Graphite,Hoods,Gloves,Bottles,Paper,Tarps|運搬箱,真鍮環,灯火,香油,仕切り,白手袋,縄,暗幕,木台,真鍮鏡,ガラス管,台座,燭台,封蝋,赤紐,木綿糸,案内板,飲料水,運搬台,包帯,綿布,青銅板,黒鉛,頭巾,手袋,空瓶,包装紙,防水布');
+  top=3;stock.splice(top,0,...d.labels);
+  stock.forEach((x,j)=>{detail([x],9,true);if(j%12===11)totals(matrix.slice(-12),9,1,true)});
+  [d.list[1],d.list[2],d.list[5]].forEach((v,j)=>line(j?'cross':'cap',v,[3,5,3]))
+ }else if(type===10){
+  line('clock',[d.meta,d.title],[5,5]);
+  d.list[0][0]=t('중앙실|Central room|中央室');
+  const lines=d.list[0].map((x,j)=>[x,...d.list.slice(1).map(r=>r[j])]);
+  lines.forEach((v,j)=>line(j?'cross':'cap',v,[2,2,2,2,2]));
+  const hdr=[t('시각|Time|時刻'),d.label,t('창고|Store|倉庫'),...d.fields,t('지하|Below|地下')];
+  header(hdr);top=2;
+  const metrics=[...words('반사 횟수,접촉 횟수|Reflections,Contacts|反射回数,接触回数'),...d.labels,...words('온도,습도|Temp.,Humidity|温度,湿度')];
+  for(let j=0;j<36;j++)detail(['23:'+pad(30+10*Math.floor(j/12)),metrics[j%12]],8);
+ }else if(type===11){
+  title();band(d.meta,'meta');
+  for(let n=0;n<24;n++){
+   const r=row();
+   if(n===2){td(r,d.label,3,'wrap');for(let j=0;j<3;j++)cells[j]=td(r,'',1,'mid');for(let j=0;j<3;j++)td(r)}
+   else for(let j=0;j<9;j++)td(r)
+  }
+ }else{
+  band(d.title,'worldTitle');band(d.meta,'meta');
+  line('group',[t('월초 재고 및 증감|Stock and flows|月初在庫・増減'),d.section],[4,9]);
+  header([...d.list[0],t('광업|Mine|鉱業'),...d.fields,t('연구|R&D|研究')]);
+  const more=words('스페인,멕시코,폴란드,인도,핀란드,스웨덴,노르웨이,네덜란드,칠레,페루,아르헨티나,영국,벨기에,덴마크,오스트리아,그리스,이집트,모로코,베트남,태국,인도네시아,뉴질랜드,필리핀,포르투갈,튀르키예,나이지리아,케냐,스위스,체코,헝가리,아일랜드,말레이시아|Spain,Mexico,Poland,India,Finland,Sweden,Norway,Netherlands,Chile,Peru,Argentina,UK,Belgium,Denmark,Austria,Greece,Egypt,Morocco,Vietnam,Thailand,Indonesia,New Zealand,Philippines,Portugal,Turkey,Nigeria,Kenya,Switzerland,Czechia,Hungary,Ireland,Malaysia|スペイン,メキシコ,ポーランド,インド,フィンランド,スウェーデン,ノルウェー,オランダ,チリ,ペルー,アルゼンチン,英国,ベルギー,デンマーク,オーストリア,ギリシャ,エジプト,モロッコ,ベトナム,タイ,インドネシア,ニュージーランド,フィリピン,ポルトガル,トルコ,ナイジェリア,ケニア,スイス,チェコ,ハンガリー,アイルランド,マレーシア');
+  const populations=[49,130,37,1440,5.6,10.6,5.6,18,20,34,46,69,12,6,9.2,10.3,114,38,101,72,282,5.3,116,10.6,86,230,56,9,11,9.6,5.4,35];
+  const countries=more.map((n,j)=>{let p=Math.round(populations[j]*1e6)+rand(80000);return [n,money(p),money(Math.floor(p*(8+rand(14))/12000)),money(Math.floor(p*(6+rand(8))/12000))]});
+  top=3;countries.splice(top,0,...d.list.slice(1));countries.forEach(a=>detail(a,9));
+  line('group',[total,...d.list[0].slice(1)],[1,4,4,4]);
+  line('subtotal',[t('40개국|40 countries|40か国'),...[1,2,3].map(j=>money(countries.reduce((v,a)=>v+Number(a[j].replaceAll(',','')),0)))],[1,4,4,4])
+ }
+ if(i!==11){
+  for(const k of board.floor){const c=matrix[top+Math.floor(k/20)][left+k%20];cells[k]=c;if(!i&&tips[k]){
+   c.classList.add('memo');
+   c.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){hoverMemo=k;showNote()}});
+   c.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&hoverMemo===k){hoverMemo=null;showNote()}});
+  }}
+ }
+ tabs();grid.scrollTo(keep?oldX:0,keep?oldY:0);paint()
 }
 
 function layout(i){
@@ -306,6 +506,7 @@ function save(){
  $('#save').textContent=tr(saveOK?'saved':'fail')
 }
 const modal=$('#modal'),note=$('#note');
+let hoverMemo=null;
 function element(tag,txt,cl){const el=document.createElement(tag);if(txt!=null)el.textContent=txt;if(cl)el.className=cl;return el}
 function row(cl=''){
  const r=sheet.insertRow();r.className=cl;r.append(element('th',r.rowIndex||''));return r
@@ -320,90 +521,22 @@ function tabs(){
  }
  nav.querySelector('.active').scrollIntoView({block:'nearest',inline:'nearest'})
 }
-function sizeSheet(){
- const mobile=grid.clientWidth<=740,w=grid.clientWidth;
- const widths=columns.map(c=>c==='index'?(mobile?27:42):c==='play'?(mobile?Math.max(31,Math.floor((w-27-(columns[1]||92))/maps[data.i][0].length)):65):typeof c==='number'?c:mobile?108:140);
- if(data.i===11){
-  const unit=Math.max(32,Math.floor((w-(mobile?27:42))/9));
-  widths.splice(1,9,...Array(9).fill(unit));
- }
- const cols=[...sheet.querySelectorAll('col')];cols.forEach((c,j)=>c.style.width=widths[j]+'px');
- sheet.style.width=widths.reduce((a,b)=>a+b,0)+'px';
-}
-function syncBands(){
- for(const b of sheet.querySelectorAll('.bandtext')){
-  const max=Math.max(0,b.parentElement.clientWidth-b.offsetWidth-12);
-  b.style.transform='translateX('+Math.min(max,grid.scrollLeft/sheetZoom)+'px)';
- }
-}
-function build(keep=false){
- const i=data.i,d=doc(i);s=data.levels[i];board=boards[i];cells={};gesture=null;
- const oldX=grid.scrollLeft,oldY=grid.scrollTop;
- document.body.classList.toggle('ended',data.ended);
- document.documentElement.lang=lang;document.title=$('#book').textContent=tr('book');$('#language').value=lang;
- for(const k of ['undo','reset','codes','erase'])$('#'+k).textContent=tr(k);
- const W=maps[i][0].length;
- const infoFirst=i===12&&grid.clientWidth>740;
- if(i===12&&!infoFirst){
-  d.labelWidth=138;
-  for(const r of d.rows)r.sub=d.extra[0]+' '+r.extra[0]+'\n'+d.extra[1]+' '+r.extra[1]+' / '+d.extra[2]+' '+r.extra[2];
- }
- const extraWidths=d.extra.map((_,j)=>i===8&&j===0?154:i===6?155:i===10?214:i===12?125:125);
- columns=i===11?['index',...Array(9).fill('play')]:['index',d.labelWidth,...(infoFirst?extraWidths:[]),...Array(W).fill('play'),...(!infoFirst?extraWidths:[])];
- playStart=infoFirst?2+extraWidths.length:2;
- const N=columns.length-1;
- sheet.innerHTML='<colgroup>'+'<col>'.repeat(columns.length)+'</colgroup><tbody></tbody>';
- sheet.className=d.style;
- sizeSheet();
- const head=row();for(let j=1;j<=N;j++)head.append(element('th',colName(j)));
- // Split title bands into visible lead and trailing cells, so mobile text wraps rather than extending beyond the viewport.
- td(row('title'),d.title,N);
- td(row('sub'),d.meta,N);
- if(i===11){
-  for(let n=0;n<24;n++){
-   let r=row();
-   if(n===2){
-    td(r,d.label,3,'wrap');for(let j=0;j<3;j++)cells[j]=td(r,'',1,'mid');for(let j=0;j<3;j++)td(r);
-   }else for(let j=0;j<9;j++)td(r);
-  }
- }else{
-  let r=row('head');[d.label,...(infoFirst?d.extra:[]),...d.fields,...(!infoFirst?d.extra:[])].forEach(v=>td(r,v,1,'wrap'));
-  for(let y=0;y<d.rows.length;y++){
-   const record=d.rows[y],a=row(y%2?'strip':'');
-   const label=td(a,record.name,1,'wrap labelcell');if(record.sub)label.append(element('small',record.sub,'recordsub'));
-   const details=()=>record.extra.forEach(v=>td(a,v,1,'wrap detail'));
-   if(infoFirst)details();
-   for(let x=0;x<W;x++){
-    const k=y*20+x,v=record.static?d.staticValues()[x]:d.wall(y,x),cell=td(a,v,1,'boardcell');
-    if(board.floor.has(k)&&!record.static){
-     cells[k]=cell;if(!i&&tips[k])cell.classList.add('memo');
-    }
-   }
-   if(!infoFirst)details();
-  }
-  if(d.summary){const r=row('total');td(r,d.summary[0],1+W,'wrap');d.summary.slice(1).forEach(v=>td(r,v))}
-  if(d.foot)td(row('sub'),d.foot,N);
-  while(sheet.rows.length<29){let r=row();for(let j=0;j<N;j++)td(r)}
- }
- // Keep long headings bounded to the visible portion on small displays.
- for(const r of sheet.querySelectorAll('tr.title,tr.sub')){
-  const c=r.cells[1],v=c.textContent;c.textContent='';const el=element('div',v,'bandtext');c.append(el);
- }
- tabs();grid.scrollTo(keep?oldX:0,keep?oldY:0);paint();syncBands();
-}
 function complete(){return s.b.every(k=>board.targets[k])}
 function status(){
  const active=Date.now()<ritualUntil;$('#status').classList.toggle('ritual',active);
  $('#status').textContent=tr(active?'ritual':complete()?(data.i===12?'done':'next'):'ready')
 }
 function showNote(){
- const msg=data.i===0&&!modal.open?tips[s.p]:null;
+ const k=hoverMemo??(data.clear===0?s.p:null);
+ const msg=data.i===0&&!modal.open&&k!==null?tips[k]:null;
  note.hidden=!msg;if(!msg)return;
- const rect=cells[s.p].getBoundingClientRect(),area=grid.getBoundingClientRect();
+ const rect=cells[k].getBoundingClientRect(),area=grid.getBoundingClientRect();
  if(rect.bottom<area.top+20||rect.top>area.bottom||rect.right<area.left||rect.left>area.right){note.hidden=true;return}
  note.textContent=t(msg);const h=note.offsetHeight,w=note.offsetWidth;
  note.style.left=Math.max(area.left+4,Math.min(rect.right-12,area.right-w-4))+'px';
- let top=rect.bottom+6;if(top+h>area.bottom&&rect.top-h-6>=area.top)top=rect.top-h-6;
+ let top=rect.bottom+6;
+ const bottom=Math.max(...Object.values(cells).map(c=>c.getBoundingClientRect().bottom));
+ if(bottom+h+8<=area.bottom)top=bottom+6;if(top+h>area.bottom&&rect.top-h-6>=area.top)top=rect.top-h-6;
  if(top+h>area.bottom&&rect.top-h-6<area.top)top=rect.top>innerHeight/2?rect.top-h-6:rect.bottom+6;
  note.style.top=Math.max(2,Math.min(innerHeight-h-3,top))+'px'
 }
@@ -414,6 +547,7 @@ function revealCell(){
  showNote()
 }
 function paint(){
+ hoverMemo=null;
  const i=data.i,done=complete();
  if(done&&data.clear===i){
   data.clear++;
@@ -426,6 +560,7 @@ function paint(){
   let v=(board.targets[k]||0)+Number(s.b.includes(k));
   cells[k].textContent=i===11?(k===s.p?t('명|people|名'):v||''):v;
  }
+ recalc.forEach(fn=>fn());if(i===7)reportTotals();
  const a=cells[s.p],r=a.parentElement,j=i===11?4+s.p:a.cellIndex;
  a.classList.add('sel');r.cells[0].classList.add('on');sheet.rows[0].cells[j].classList.add('on');
  $('#address').textContent=colName(j)+r.rowIndex;$('#value').textContent=a.textContent;
@@ -443,7 +578,7 @@ function move(d){
 function undo(){if(!modal.open&&data.i>=data.clear&&s.h.length){[s.p,s.b]=s.h.pop();paint()}}
 function reset(){if(!modal.open&&data.i>=data.clear){record();const a=fresh(data.i);s.p=a.p;s.b=a.b;paint()}}
 function dialog(html){
- note.hidden=true;gesture=null;modal.innerHTML=html;modal.showModal();
+ note.hidden=true;hoverMemo=null;gesture=null;modal.innerHTML=html;modal.showModal();
 }
 function close(){modal.close();modal.replaceChildren();showNote()}
 modal.addEventListener('cancel',e=>{e.preventDefault();if(!data.pending)close()});
@@ -557,7 +692,7 @@ document.addEventListener('keydown',e=>{
  else if((e.ctrlKey||e.metaKey)&&e.code==='KeyZ'){e.preventDefault();undo()}
  else if((e.ctrlKey||e.metaKey)&&e.shiftKey&&e.code==='KeyR'){e.preventDefault();reset()}
 });
-grid.addEventListener('scroll',()=>{showNote();syncBands()},{passive:true});
+grid.addEventListener('scroll',()=>{showNote()},{passive:true});
 let compact=grid.clientWidth<=740;
 window.addEventListener('resize',()=>{const next=grid.clientWidth<=740;if(data.i===12&&next!==compact){compact=next;build(true)}else{compact=next;sizeSheet();if(!modal.open)requestAnimationFrame(revealCell)}});
 build();
